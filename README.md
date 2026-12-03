@@ -16,4 +16,4 @@ Telefonon (≤900 px, vagy álló tablet) a diás lapozás helyett folyamatosan 
 A pult az ajánlásoknál magától hozza létre az ügyfél oldalát egy rövid csonkként:
 `/<iparág>/<márka>-<sorszám>/index.html` → `<script src="/assets/nx-sablon.js" data-sablon="/sablonok/<iparág>/" data-marka="…">`.
 A tartalom a `sablonok/<iparág>/index.html` fájlból jön (`{{MARKA}}` helyére a márkanév kerül), így egy sablonjavítás minden ilyen oldalon él.
-Sablonok: szalloda, szallas, rendezvenyhelyszin, iroda, bemutatoterem, ipar (2026-12-03; alapból a webshop nélküli USP-változat). Új iparághoz új sablonmappa kell, és a pult NXAJ_SABLON térképébe is fel kell venni.
+Sablonok: szalloda, szallas, rendezvenyhelyszin, iroda, bemutatoterem, ipar, logisztika (logisztikai és ipari parkok, bérbeadási fókusz, 2026-12-03; ipar 2026-12-03; alapból a webshop nélküli USP-változat). Új iparághoz új sablonmappa kell, és a pult NXAJ_SABLON térképébe is fel kell venni.
