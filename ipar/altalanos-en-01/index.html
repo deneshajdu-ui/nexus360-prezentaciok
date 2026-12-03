@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital twins for factories and plants · NEXUS360</title>
+<link rel="stylesheet" href="/assets/nx-mobil.css">
+<script src="/assets/nx-mobil.js"></script>
+<script src="/assets/nx-track.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{--bg:#000;--ink:#fff;--mute:#a9a9b2;--dim:#66666f;--blue:#2B00FF;--blueL:#2B00FF;--teal:#1B8386;--tealL:#22a3a6;--line:rgba(255,255,255,.12);--glass:rgba(12,12,14,.62);--padB:clamp(104px,15vh,140px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;color:var(--ink);overflow:hidden;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.amb{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(60% 50% at 85% 10%,rgba(43,0,255,.28),transparent 60%),radial-gradient(50% 50% at 0% 100%,rgba(27,131,134,.24),transparent 60%)}
+.gridbg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(70% 70% at 50% 40%,#000,transparent);mask-image:radial-gradient(70% 70% at 50% 40%,#000,transparent)}
+header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(18px,4vw,52px);pointer-events:none}
+header img{height:30px;width:auto}
+.hm{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;gap:18px;align-items:center}
+.hm button{pointer-events:auto;background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
+.hm button:hover{color:#fff;border-color:var(--blueL)}
+footer{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;align-items:center;gap:18px;padding:0 clamp(18px,4vw,52px) 20px}
+.nav{display:flex;gap:8px}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;cursor:pointer;display:grid;place-items:center;transition:.25s}
+.nav button:hover{border-color:var(--blueL);box-shadow:0 0 22px rgba(43,0,255,.55)}
+.nav svg{width:18px;height:18px}
+.count{font-family:'JetBrains Mono';font-size:12px;color:var(--mute);letter-spacing:.1em;min-width:64px;text-align:center}.count b{color:#fff;font-weight:500}
+.prog{flex:1;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--tealL));box-shadow:0 0 12px var(--blueL);transition:width .9s cubic-bezier(.7,0,.2,1)}
+.sec{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase;white-space:nowrap}
+main{position:fixed;inset:0;z-index:2}
+section{position:absolute;inset:0;padding:96px clamp(18px,5vw,84px) var(--padB);display:flex;align-items:center;visibility:hidden;opacity:0;transition:opacity .7s,visibility 0s .7s}
+section.on{visibility:visible;opacity:1;transition:opacity .7s}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+section.on .rv{opacity:1;transform:none}
+section.on .d1{transition-delay:.12s}section.on .d2{transition-delay:.24s}section.on .d3{transition-delay:.36s}section.on .d4{transition-delay:.48s}section.on .d5{transition-delay:.6s}section.on .d6{transition-delay:.72s}
+.kick{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#fff;display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.kick:before{content:"";width:26px;height:2px;background:var(--tealL);box-shadow:0 0 10px var(--tealL)}
+h1,h2,h3{font-family:Outfit,sans-serif;font-weight:600;letter-spacing:-.025em}
+h1{font-size:clamp(38px,4.8vw,74px);line-height:1.28}
+h2{font-size:clamp(28px,3.4vw,48px);line-height:1.32;margin-bottom:24px}
+h3{font-size:18px;letter-spacing:-.01em;line-height:1.25;margin-bottom:6px}
+.hl{display:inline-block;color:#fff;background:#2B00FF;padding:0 .16em .04em;line-height:1.18;border-radius:.08em;margin-top:.08em}
+.lead{font-size:clamp(16px,1.3vw,19px);line-height:1.6;color:#d9d9de;font-weight:300;max-width:640px}
+.lead+.lead{margin-top:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(28px,4.5vw,72px);align-items:center;width:100%}
+.w{width:min(1240px,100%);margin:0 auto}
+.fr{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(43,0,255,.55),0 0 0 1px rgba(255,255,255,.04);background:#050507}
+.fr img,.fr video{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 7s ease-out}
+.fr.dh{background:#000}.fr.dh img{object-fit:contain}
+.fr.sharp img,.fr.sharp video{transform:none;transition:none}
+section.on .fr img,section.on .fr video{transform:scale(1)}
+.fr:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 62%,rgba(0,0,0,.4))}
+.fr.dh:after,.fr.sharp:after{display:none}
+.fr .scan{position:absolute;left:0;right:0;height:30%;top:-30%;background:linear-gradient(180deg,transparent,rgba(43,0,255,.22),transparent);pointer-events:none;z-index:2}
+section.on .fr .scan{animation:scan 2.4s .3s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes scan{to{top:110%}}
+.meta{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px 24px;font-family:'JetBrains Mono';font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.cmeta{position:absolute;left:clamp(18px,5vw,84px);bottom:calc(var(--padB) - 48px);margin:0}
+.meta span{display:flex;align-items:center;gap:8px}.meta span:before{content:"";width:6px;height:6px;background:var(--tealL);box-shadow:0 0 8px var(--tealL)}
+.cards{display:grid;gap:14px}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{position:relative;padding:20px;border-radius:14px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:.35s;overflow:hidden}
+.card:hover{border-color:rgba(43,0,255,.7);transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(43,0,255,.7)}
+.card .n{font-family:'JetBrains Mono';font-size:10.5px;color:var(--tealL);letter-spacing:.12em;margin-bottom:8px;display:block;text-transform:uppercase}
+.card h3{font-size:20px;color:#fff;margin-bottom:8px}
+.card p{font-size:14.5px;line-height:1.55;color:var(--mute)}
+.card.q h3{font-size:17px}
+ul.ls{list-style:none;display:grid;gap:14px;margin-top:4px}
+ul.ls li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15.5px;line-height:1.55;color:#e6e6ea}
+ul.ls li:before{content:"";width:8px;height:8px;margin:8px 0 0 4px;background:var(--blue);box-shadow:0 0 10px var(--blueL);transform:rotate(45deg)}
+ul.ls.g li:before{background:var(--tealL);box-shadow:0 0 10px var(--tealL)}
+ul.ls b{color:#fff;font-weight:600;display:block;margin-bottom:1px}
+.note{margin-top:22px;padding:14px 18px;border-left:2px solid var(--tealL);background:rgba(27,131,134,.08);border-radius:0 10px 10px 0;font-size:14.5px;line-height:1.55;color:#d9d9de;max-width:960px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);margin-top:10px}
+.split>div{padding-left:22px;border-left:2px solid var(--blue)}.split>div:nth-child(2){border-color:var(--tealL)}
+.split h3{font-size:22px;margin-bottom:14px}
+.split .sub{font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:-8px 0 14px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;position:relative;margin:30px 0 10px}
+.steps:before{content:"";position:absolute;top:27px;left:5%;right:5%;height:1px;background:linear-gradient(90deg,var(--blue),var(--tealL));opacity:.6}
+.st .k{width:54px;height:54px;border-radius:50%;background:#000;border:1px solid var(--blueL);display:grid;place-items:center;font-family:Outfit;font-weight:700;font-size:18px;box-shadow:0 0 22px rgba(43,0,255,.6);position:relative;z-index:1;margin-bottom:20px}
+.st:nth-child(even) .k{border-color:var(--tealL);box-shadow:0 0 22px rgba(27,131,134,.6)}
+.st h3{font-size:20px;margin-bottom:8px}
+.st p{font-size:14.5px;color:#cfcfd6;line-height:1.6;max-width:260px}
+/* references */
+.tour{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#050507;box-shadow:0 30px 80px -30px rgba(43,0,255,.55)}
+.tour img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tour iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2;background:#050507}
+.tour .ld{position:absolute;left:14px;bottom:14px;z-index:1;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:7px 11px;border-radius:999px;background:rgba(0,0,0,.74);border:1px solid rgba(255,255,255,.2)}
+.open{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-family:'JetBrains Mono';font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-decoration:none}
+.open:hover{color:#fff}.open svg{width:13px;height:13px}
+.rc{display:grid;gap:16px;margin-top:8px}
+.rc div{padding-left:18px;border-left:2px solid var(--blue)}
+.rc div:nth-child(2){border-color:var(--tealL)}.rc div:nth-child(3){border-color:#fff}
+.rc small{display:block;font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.rc p{font-size:15.5px;line-height:1.55;color:#e6e6ea}
+/* quote */
+blockquote{font-family:Outfit;font-weight:300;font-size:clamp(18px,1.6vw,23px);line-height:1.55;color:#ecebf0;position:relative;padding-left:24px;border-left:2px solid var(--blue);max-width:980px}
+.who{margin-top:20px;padding-left:26px}.who b{font-family:Outfit;font-weight:600;font-size:18px;display:block}.who span{font-size:13.5px;color:var(--mute)}
+.clients{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;margin-top:40px;align-items:baseline;max-width:980px;padding-top:22px;border-top:1px solid var(--line)}
+.clients .n{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--tealL)}
+.clients p{font-size:15px;line-height:1.6;color:#e6e6ea}
+/* closing */
+.contactbox{display:grid;gap:18px;margin-top:6px}
+.contactbox .row{padding:4px 0 4px 18px;border-left:2px solid var(--tealL)}
+.contactbox small{display:block;font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.contactbox a,.contactbox span{font-family:Outfit;font-size:clamp(18px,1.7vw,24px);font-weight:500;color:#fff;text-decoration:none}
+.contactbox a:hover{color:var(--tealL)}
+.cta{display:inline-flex;align-items:center;gap:12px;padding:17px 28px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-family:Outfit;font-weight:600;font-size:clamp(17px,1.4vw,20px);box-shadow:0 10px 30px -8px var(--blue);transition:.3s}
+.cta:hover{box-shadow:0 10px 44px -2px var(--blue);transform:translateY(-2px)}
+.cta svg{width:17px;height:17px}
+.ctasub{font-size:13.5px;color:var(--mute);margin-top:12px}
+.qrrow{display:flex;align-items:center;gap:20px;margin-top:34px}
+.qrrow img{width:112px;height:112px;border-radius:10px;background:#fff;padding:6px}
+.qrrow p{font-size:14px;color:#d9d9de;line-height:1.5;max-width:300px}
+
+/* iroda */
+.fr.ph{height:min(62vh,620px);aspect-ratio:1320/1800;width:auto;margin:0 auto;border-radius:22px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
+.stat .big{font-family:Outfit,sans-serif;font-weight:600;font-size:clamp(46px,5.4vw,82px);line-height:1;letter-spacing:-.03em;margin-bottom:14px;color:#fff}
+.stat .big i{font-style:normal;color:var(--tealL)}
+.stat p{font-size:15px;line-height:1.55;color:#d9d9de}
+.stat{padding:24px}
+.cmp{position:relative;touch-action:pan-y;cursor:ew-resize;--s:50%}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:none!important;pointer-events:none;-webkit-user-drag:none}
+.cmp img.b{clip-path:inset(0 calc(100% - var(--s)) 0 0)}
+.cmp .dv{position:absolute;top:0;bottom:0;left:var(--s);width:2px;background:#fff;transform:translateX(-50%);pointer-events:none;box-shadow:0 0 12px rgba(0,0,0,.5);z-index:2}
+.cmp .dv span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 0 22px rgba(43,0,255,.7);font-size:18px}
+.cmp .cl{position:absolute;top:12px;z-index:3;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.2);pointer-events:none}
+.cmp .cl.l{left:12px}.cmp .cl.r{right:12px}
+.cr{display:block;width:100%;height:36px;margin-top:10px;accent-color:#2B00FF;cursor:ew-resize}
+.hint{font-size:13.5px;color:var(--mute);margin-top:2px}
+.c3.six .card{padding:18px}
+.cta.pri{background:var(--blue);box-shadow:0 10px 30px -8px var(--blue);font-weight:600;font-size:clamp(16px,1.3vw,19px);padding:16px 27px}
+.cta.pri:hover{box-shadow:0 10px 44px -2px var(--blue)}
+.bqr{width:112px;height:112px;border-radius:10px;background:#fff;padding:6px;margin-top:34px}
+.hlb{display:inline-block;-webkit-box-decoration-break:slice;box-decoration-break:slice}
+.ctasub a{color:inherit;text-decoration:none}.ctasub a:hover{color:#fff}
+.cbox{display:grid;gap:20px}.cbox .row{padding:4px 0 4px 18px;border-left:2px solid var(--tealL)}
+.cbox small{display:block;font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.cbox a{font-family:Outfit;font-size:clamp(18px,1.7vw,24px);font-weight:500;color:#fff;text-decoration:none}.cbox a:hover{color:var(--tealL)}
+.hli{display:inline;color:#fff;background:#2B00FF;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:.03em .16em;line-height:1.32}
+.yt{cursor:pointer}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt .ytp{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:0;background:#2B00FF;color:#fff;font-size:26px;cursor:pointer;box-shadow:0 10px 40px rgba(43,0,255,.6);z-index:3}
+@media (max-width:900px){
+ :root{--padB:96px}
+ header img{height:24px}.hm .x{display:none}
+ section{align-items:flex-start;padding:76px 18px var(--padB);overflow-y:auto;-webkit-overflow-scrolling:touch}
+ .grid2,.split{grid-template-columns:1fr;gap:18px}
+ .c2,.c3,.steps{grid-template-columns:1fr}
+ .clients{grid-template-columns:1fr}
+ .steps:before{display:none}.steps{margin:14px 0 26px}
+ .st{display:grid;grid-template-columns:54px 1fr;gap:0 14px}.st .k{grid-row:span 2;margin:0}
+ .sec{display:none}
+ .cmeta{position:static;margin-top:28px}
+ #deck section:first-child{flex-direction:column;align-items:flex-start}
+ .fr.dh{max-height:46vh}
+ .fr.ph{height:auto;width:min(70vw,300px)}.stats{grid-template-columns:1fr}.stat{padding:20px}
+ footer{background:linear-gradient(180deg,transparent,#000 45%);padding-top:26px}
+ header{background:linear-gradient(0deg,transparent,#000 40%)}
+}
+@media (max-height:760px) and (min-width:901px){h2{font-size:clamp(26px,3vw,40px)}ul.ls{gap:10px}ul.ls li{font-size:14.5px}.lead{font-size:16px}.card{padding:16px}.card h3{font-size:18px}.st p{font-size:13.5px}}
+</style>
+</head>
+<body>
+<div class="amb"></div><div class="gridbg"></div>
+<header><img src="/ipar/altalanos-01/img/logo.png" alt="NEXUS360"><div class="hm"><span class="x">Factories and plants</span><button id="fs">Full screen</button></div></header>
+<main id="deck">
+
+<!-- 1 Nyitó -->
+<section data-sec="Introduction">
+ <div class="w grid2">
+  <div>
+   <div class="kick rv">For factories and plants</div>
+   <h1 class="rv d1">One capture, <span class="hl">many departments at work</span></h1>
+   <p class="lead rv d2" style="margin-top:24px">In onboarding and training, new employees walk through the plant before their first day, and the maintenance team finds the documentation right at the machine: faster onboarding, fewer escorted tours, less disruption to production.</p>
+  </div>
+  <div class="fr sharp rv d2" style="aspect-ratio:854/480"><video src="/ipar/altalanos-01/img/intro.mp4" poster="/ipar/altalanos-01/img/estonia.jpg" autoplay muted loop playsinline preload="auto"></video></div>
+ </div>
+ <div class="meta cmeta rv d3"><span>Dénes Hajdu, NEXUS360</span></div>
+</section>
+
+<!-- 2 Ismerős helyzetek -->
+<section data-sec="The starting point">
+ <div class="w">
+  <h2 class="rv d1">Familiar situations <span class="hl">from everyday plant life</span></h2>
+  <div class="split">
+   <div class="rv d2"><h3>People and knowledge</h3>
+    <ul class="ls">
+     <li><span>New employees take a long time to find their way in a large, complex plant.</span></li>
+     <li><span>Shift patterns make it hard to train everyone at the same time.</span></li>
+     <li><span>Knowledge of the site depends on a few experienced colleagues.</span></li>
+     <li><span>The same areas and routes have to be explained again and again.</span></li>
+    </ul>
+   </div>
+   <div class="rv d3"><h3>Production and engineering</h3>
+    <ul class="ls g">
+     <li><span>Escorting visitors, auditors and partners takes supervisors away from their work and disrupts production.</span></li>
+     <li><span>The machine documentation is somewhere other than the machine.</span></li>
+     <li><span>Layout and machine relocation decisions are made from photos and drawings.</span></li>
+     <li><span>Every new project means surveying the same area again.</span></li>
+    </ul>
+   </div>
+  </div>
+  <p class="note rv d4">They all cost the same thing: the time of experienced colleagues and uninterrupted production.</p>
+ </div>
+</section>
+
+<!-- 6 Referencia -->
+<section data-sec="References">
+ <div class="w grid2">
+  <div>
+   <div class="kick rv">Reference · our own work</div>
+   <h2 class="rv d1">Estonian Cell <span class="hl">pulp mill</span></h2>
+   <div class="rc rv d2">
+    <div><small>Strategic question</small><p>How can a large plant be shown clearly to people who are not on site?</p></div>
+    <div><small>Everyday question</small><p>Where does the pipe run, how much space is there around the machine, where does the route lead?</p></div>
+    <div><small>What the walkthrough provides</small><p>The whole hall in one link, explorable and measurable from anywhere.</p></div>
+   </div>
+  </div>
+  <div class="rv d2">
+   <div class="tour" data-m="AmiwVzax4Ch"><img src="/ipar/altalanos-01/img/estonia.jpg" alt=""><span class="ld">Live walkthrough</span></div>
+   <p class="note rv d3" style="margin-top:16px">For confidentiality reasons, we cannot publicly show the other plants and factories we have captured.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 6b Babaház és mérés -->
+<section data-sec="References">
+ <div class="w grid2">
+  <div>
+   <h2 class="rv d1">The whole plant <span class="hl">in one view</span></h2>
+   <ul class="ls rv d2">
+    <li><span><b>3D model</b>The plant can be rotated as a whole from the outside: levels, hall sections, production lines and routes in context.</span></li>
+    <li><span><b>Measurable distances and spaces</b>Distances, ceiling heights, openings and areas can be measured directly in the model, without a site visit.</span></li>
+    <li><span><b>Top view and floor plan</b>The top view shows the layout at a glance, and a dimensioned floor plan can be produced.</span></li>
+   </ul>
+   <p class="note rv d3">The image shows the top view of the Estonian Cell pulp mill, with dimensions and floor area measured in the 3D model.</p>
+  </div>
+  <div class="fr sharp rv d2" style="aspect-ratio:1640/695"><img src="/ipar/altalanos-01/img/estonia-alaprajz.jpg" alt="Top view of the Estonian Cell pulp mill with dimensions measured in the model"></div>
+ </div>
+</section>
+
+<!-- 3 Egy tér, több részleg -->
+<section data-sec="The solution">
+ <div class="w">
+  <h2 class="rv d1">One digital plant, <span class="hli">serving many departments</span></h2>
+  <p class="lead rv d2" style="max-width:900px">The same capture serves every department; there is no need to redo it for each one.</p>
+  <div class="cards c3" style="margin-top:14px">
+   <div class="card rv d2"><span class="n">HR and training</span><h3>Onboarding before day one</h3><p>New employees get to know the areas, routes and workstations, regardless of shift patterns.</p></div>
+   <div class="card rv d2"><span class="n">Health and safety</span><h3>Spatial context for training</h3><p>Escape routes, assembly points and hazard zones shown where they are. A tool that supports safety training.</p></div>
+   <div class="card rv d3"><span class="n">Maintenance</span><h3>Documentation tied to the machine</h3><p>Manuals, work instructions, videos or links placed right at the machine in the space.</p></div>
+   <div class="card rv d3"><span class="n">Engineering</span><h3>Dimensions and spatial data</h3><p>Measurements in the model, point cloud, floor plans, a CAD and BIM basis for design.</p></div>
+   <div class="card rv d4"><span class="n">Lean and improvement</span><h3>A shared view of the current state</h3><p>Layout, material flow and improvement ideas in one shared, explorable space.</p></div>
+   <div class="card rv d4"><span class="n">Sales and management</span><h3>Visits without travel</h3><p>Preparing customer, partner and audit visits, including for a remote headquarters.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 Onboarding és oktatás -->
+<section data-sec="The solution">
+ <div class="w grid2">
+  <div>
+   <h2 class="rv d1">Onboarding and training <span class="hl">before day one</span></h2>
+   <ul class="ls rv d2">
+    <li><span><b>Orientation before the first day</b>New colleagues already know where their workstation, the changing room, the canteen and the assembly point are.</span></li>
+    <li><span><b>The same content for every shift</b>Training no longer depends on who has time to show someone around that day.</span></li>
+    <li><span><b>Fewer escorted tours</b>Supervisors and shift leaders spend their time on production, not on tours.</span></li>
+    <li><span><b>Knowledge that stays</b>The know-how of experienced colleagues is captured in the space and does not leave with them.</span></li>
+   </ul>
+   <p class="note rv d3">The digital space supports onboarding and safety training; it does not replace on-site training.</p>
+  </div>
+  <div class="fr sharp rv d2" style="aspect-ratio:16/9"><img src="/ipar/altalanos-01/img/csarnok.jpg" alt="The Estonian Cell production hall from the explorable 3D capture"></div>
+ </div>
+</section>
+
+<!-- 5 Karbantartás -->
+<section data-sec="The solution">
+ <div class="w grid2">
+  <div>
+   <h2 class="rv d1">Documentation <span class="hl">where the machine is</span></h2>
+   <ul class="ls g rv d2">
+    <li><span><b>Information points on the machines</b>Manuals, work instructions, maintenance plans, videos or links to internal systems placed in the space.</span></li>
+    <li><span><b>Remote coordination with service providers</b>External technicians see the machine and its surroundings before they come on site.</span></li>
+    <li><span><b>Faster search</b>Maintenance staff click in the space instead of searching through folders.</span></li>
+   </ul>
+   <p class="note rv d3">Your team provides the content; we place it and keep it up to date.</p>
+  </div>
+  <div class="fr sharp dh rv d2" style="aspect-ratio:16/9"><img src="/ipar/altalanos-01/img/estonia-3d.jpg" alt="3D model of the Estonian Cell pulp mill"></div>
+ </div>
+</section>
+
+<!-- 7 Műszaki mélység -->
+<section data-sec="Options">
+ <div class="w">
+  <h2 class="rv d1">More than <span class="hl">a virtual tour</span></h2>
+  <p class="lead rv d2" style="max-width:900px">The walkthrough can remain a simple visual tool, or become an input to engineering work when needed.</p>
+  <div class="steps rv d3">
+   <div class="st"><div class="k">01</div><h3>3D walkthrough</h3><p>A navigable digital plant, accessible remotely.</p></div>
+   <div class="st"><div class="k">02</div><h3>Measurement</h3><p>Dimensions in the model, floor plans, spatial checks.</p></div>
+   <div class="st"><div class="k">03</div><h3>Point cloud, E57</h3><p>Exportable spatial data for engineering work.</p></div>
+   <div class="st"><div class="k">04</div><h3>CAD</h3><p>2D and 3D drawings for layout and design.</p></div>
+   <div class="st"><div class="k">05</div><h3>BIM</h3><p>Model-based work where the project justifies it.</p></div>
+  </div>
+  <p class="note rv d4">The content and accuracy of technical outputs are agreed before the project starts.</p>
+ </div>
+</section>
+
+<!-- 8 Változás és munkavédelem -->
+<section data-sec="Options">
+ <div class="w">
+  <h2 class="rv d1">Changes and safety <span class="hl">in the same space</span></h2>
+  <div class="split">
+   <div class="rv d2"><h3>What changed, and when?</h3>
+    <ul class="ls">
+     <li><span><b>Machine relocation and new lines</b>A repeat capture lets you compare the starting point with the result.</span></li>
+     <li><span><b>Before rebuilding</b>Whatever goes behind walls and cladding is recorded beforehand.</span></li>
+     <li><span><b>Years later, too</b>What the original layout was, where the cables run.</span></li>
+    </ul>
+   </div>
+   <div class="rv d3"><h3>Safety in the space</h3>
+    <ul class="ls g">
+     <li><span><b>Escape routes and assembly points</b>Marked where they are, not on a drawing pinned to the wall.</span></li>
+     <li><span><b>Hazard zones and protective equipment</b>What is mandatory where, with information placed in the space.</span></li>
+     <li><span><b>Training before entry</b>New colleagues and contractors see the rules before their first day.</span></li>
+    </ul>
+   </div>
+  </div>
+  <p class="note rv d4">The digital space supports safety training; it does not replace on-site training or regulations.</p>
+ </div>
+</section>
+
+<!-- 9 Hozzáférés -->
+<section data-sec="Security">
+ <div class="w">
+  <h2 class="rv d1">Your plant <span class="hl">stays private</span></h2>
+  <p class="lead rv d2" style="max-width:900px">The digital plant is an internal working tool. You decide who can see it.</p>
+  <div class="cards c3" style="margin-top:14px">
+   <div class="card rv d2"><span class="n">1</span><h3>Password-protected link</h3><p>Closed, password-protected sharing where needed.</p></div>
+   <div class="card rv d2"><span class="n">2</span><h3>Invited users only</h3><p>Access for selected internal colleagues and external partners.</p></div>
+   <div class="card rv d3"><span class="n">3</span><h3>No public listing</h3><p>The space does not appear in public listings, search engines or maps.</p></div>
+   <div class="card rv d3"><span class="n">4</span><h3>Sensitive areas</h3><p>Can be left out of the capture or blurred.</p></div>
+   <div class="card rv d4"><span class="n">5</span><h3>Purpose-based views</h3><p>Separate views can be created for training, maintenance and visitors.</p></div>
+   <div class="card rv d4"><span class="n">6</span><h3>Following site rules</h3><p>The capture follows the plant's safety and access rules.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 10 Hol kezdjük -->
+<section data-sec="Options">
+ <div class="w">
+  <h2 class="rv d1">Where to <span class="hl">start?</span></h2>
+  <p class="lead rv d2" style="max-width:900px">With one department's real, well-defined need. If it works, other departments can build on the same capture.</p>
+  <div class="cards c3" style="margin-top:14px">
+   <div class="card rv d2"><h3>New hires</h3><p>Continuous hiring, a large or complex plant, shift work.</p></div>
+   <div class="card rv d2"><h3>Frequent visits</h3><p>Customers, auditors, headquarters or project teams visit regularly.</p></div>
+   <div class="card rv d3"><h3>Layout work</h3><p>Lean, material flow, machine relocation or a new production line is on the agenda.</p></div>
+   <div class="card rv d3"><h3>Engineering project</h3><p>Dimensions, point cloud, CAD or BIM are needed for a specific investment.</p></div>
+   <div class="card rv d4"><h3>Rebuilding</h3><p>An area is being redesigned, expanded or relocated and needs to be recorded first.</p></div>
+   <div class="card rv d4"><h3>Multiple sites</h3><p>Several plants or departments need a shared view of the same thing.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 11 Hogyan dolgozunk -->
+<section data-sec="How we work">
+ <div class="w">
+  <h2 class="rv d1">How <span class="hl">we work</span></h2>
+  <p class="lead rv d2" style="max-width:900px">As a partner, from the first conversation to daily use.</p>
+  <div class="steps rv d3">
+   <div class="st"><div class="k">01</div><h3>Consultation</h3><p>We get to know the plant, the department's goal and the access rules.</p></div>
+   <div class="st"><div class="k">02</div><h3>Capture</h3><p>At an agreed time, taking production and shift patterns into account.</p></div>
+   <div class="st"><div class="k">03</div><h3>Processing</h3><p>A clear start view, levels, areas and the content you ordered.</p></div>
+   <div class="st"><div class="k">04</div><h3>Joint rollout</h3><p>A 1–2 hour session with the department's team, tailored to their own tasks.</p></div>
+   <div class="st"><div class="k">05</div><h3>Ongoing care</h3><p>Content updates, extensions and repeat captures when needed.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 12 GYIK -->
+<section data-sec="FAQ">
+ <div class="w">
+  <h2 class="rv d1">Frequently asked <span class="hl">questions</span></h2>
+  <div class="cards c3 six" style="margin-top:10px">
+   <div class="card q rv d2"><h3>Does production have to stop?</h3><p>Not necessarily. We work at an agreed time, alongside production. For the best result, little movement in the area being captured is ideal.</p></div>
+   <div class="card q rv d2"><h3>Who can see the walkthrough?</h3><p>Only the people you invite. Closed, password-protected sharing can be set up, with no public listing.</p></div>
+   <div class="card q rv d3"><h3>What is included, and what is left out?</h3><p>We agree this in advance. Sensitive areas can be left out, and some parts can be blurred.</p></div>
+   <div class="card q rv d3"><h3>How much will it save?</h3><p>We calculate it from your own data, for example how many hours of escorting and training you spend each month. We do not quote made-up figures.</p></div>
+   <div class="card q rv d4"><h3>How long does it take?</h3><p>It depends on the size of the area and the content requested. The exact schedule is set out in the offer.</p></div>
+   <div class="card q rv d4"><h3>Do we need to capture the whole plant?</h3><p>No. One department or area is enough to start, and the capture can be extended later.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 13 Zárás -->
+<section data-sec="Next step">
+ <div class="w grid2">
+  <div>
+   <h2 class="rv d1">Next step: <span class="hl hlb">a 30-minute online demo</span></h2>
+   <p class="lead rv d2">In half an hour, we show you a working industrial walkthrough and discuss which department is the best place to start.</p>
+   <div class="rv d3" style="margin-top:28px">
+    <a class="cta pri" id="book" href="https://calendar.app.google/zFH8etA7r1gQPKPB7" target="_blank" rel="noopener">Book a 30-minute online demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   </div>
+   <img class="bqr rv d4" src="/ipar/altalanos-01/img/qr-foglalas.png" alt="QR code to book the online demo">
+  </div>
+  <div class="cbox rv d2">
+   <div class="row"><small>E-mail</small><a href="mailto:hello@nexus360.at">hello@nexus360.at</a></div>
+   <div class="row"><small>Web</small><a href="https://nexus360.at" target="_blank" rel="noopener">www.nexus360.at</a></div>
+   <div class="row"><small>Dénes Hajdu, Founder</small><a href="tel:+36704320521">+36 70 432 0521</a></div>
+  </div>
+ </div>
+</section>
+
+</main>
+<footer>
+ <div class="nav"><button id="pv" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button><button id="nx" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></div>
+ <div class="count"><b id="cur">01</b> / <span id="tot"></span></div>
+ <div class="prog"><i id="bar"></i></div>
+ <div class="sec" id="secn"></div>
+</footer>
+<script>
+(function(){
+const S=[...document.querySelectorAll('#deck section')],N=S.length;let idx=-1;
+// Ide kerül a Google Naptár foglalási oldalának linkje; ha be van írva, a gomb oda visz.
+const BOOKING_URL='https://calendar.app.google/zFH8etA7r1gQPKPB7';
+if(BOOKING_URL){const b=document.getElementById('book');b.href=BOOKING_URL;}
+const pad=n=>String(n).padStart(2,'0');document.getElementById('tot').textContent=pad(N);
+// A séták nyitóképernyője két diával előre betöltődik (egyszerre legfeljebb kettő); a sétát a látogató a lejátszással indítja.
+const EMBED=true;
+function tour(t,on){
+ const f=t.querySelector('iframe');
+ if(on&&!f&&EMBED){const x=document.createElement('iframe');x.src='https://my.matterport.com/show/?m='+t.dataset.m;x.allow='fullscreen; xr-spatial-tracking';x.setAttribute('allowfullscreen','');x.title='Live walkthrough';t.appendChild(x)}
+ if(!on&&f)f.remove();
+}
+function TW(i){return S.map((s,k)=>k).filter(k=>k>=i&&k<=i+2&&S[k].querySelector('.tour')).slice(0,2)}
+function fromHash(){const m=/^#dia-(\d+)$/.exec(location.hash);return m?Math.min(N-1,Math.max(0,+m[1]-1)):0}
+document.addEventListener('click',function(e){var y=e.target.closest&&e.target.closest('.yt');if(!y||y.querySelector('iframe'))return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+y.getAttribute('data-yt')+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='SIMLAB STAGES';y.innerHTML='';y.appendChild(f);});
+function go(i,push=true){i=Math.max(0,Math.min(N-1,i));if(i===idx)return;idx=i;
+ S.forEach((s,k)=>{s.classList.toggle('on',k===i);s.querySelectorAll('video').forEach(v=>{try{k===i?v.play().catch(()=>{}):v.pause()}catch(e){}});if(!document.documentElement.classList.contains('nx-m'))s.querySelectorAll('.tour').forEach(t=>tour(t,k>=i&&k<=i+2&&TW(i).includes(k)))});S[i].scrollTop=0;
+ document.getElementById('cur').textContent=pad(i+1);document.getElementById('bar').style.width=((i+1)/N*100)+'%';
+ document.getElementById('secn').textContent=S[i].dataset.sec||'';
+ if(push){try{history.replaceState(null,'','#dia-'+(i+1))}catch(e){}}}
+document.getElementById('nx').onclick=()=>go(idx+1);document.getElementById('pv').onclick=()=>go(idx-1);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(idx+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(idx-1)}if(e.key==='Home')go(0);if(e.key==='End')go(N-1)});
+let wl=0;addEventListener('wheel',e=>{const s=S[idx];if(s.scrollHeight>s.clientHeight+4)return;const t=Date.now();if(t-wl<900||Math.abs(e.deltaY)<20)return;wl=t;go(idx+(e.deltaY>0?1:-1))},{passive:true});
+let tx=0,ty=0;addEventListener('touchstart',e=>{tx=(e.target.closest&&e.target.closest('.cmp'))?null:e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)go(idx+(dx<0?1:-1))},{passive:true});
+addEventListener('hashchange',()=>go(fromHash(),false));
+document.getElementById('fs').onclick=()=>{try{if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen()}catch(e){}};
+addEventListener('pointermove',e=>{if(matchMedia('(max-width:900px)').matches)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;const s=S[idx];if(!s)return;s.querySelectorAll('.fr:not(.dh):not(.sharp)').forEach(f=>{f.style.transform=`perspective(1200px) rotateY(${x*3}deg) rotateX(${-y*3}deg)`})});
+(function(){const c=document.getElementById('cmp');if(!c)return;const r=document.getElementById('cmpr');let ap=null;
+function u(v){v=Math.max(0,Math.min(100,+v));c.style.setProperty('--s',v+'%');r.value=v}
+function p(e){const b=c.getBoundingClientRect();u((e.clientX-b.left)/b.width*100)}
+r.addEventListener('input',()=>u(r.value));
+c.addEventListener('pointerdown',e=>{if(!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;ap=e.pointerId;try{c.setPointerCapture(e.pointerId)}catch(x){}p(e)});
+c.addEventListener('pointermove',e=>{if(ap===e.pointerId)p(e)});
+['pointerup','pointercancel','lostpointercapture'].forEach(n=>c.addEventListener(n,()=>{ap=null}));u(50)})();
+go(fromHash(),false);
+// Mobilnézetben (görgethető oldal) a séta akkor tölt be, amikor a képernyőre ér.
+if(document.documentElement.classList.contains('nx-m')&&'IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>tour(e.target,e.isIntersecting)),{rootMargin:'120% 0px'});
+ document.querySelectorAll('.tour').forEach(t=>io.observe(t));
+}
+})();
+</script>
+</body>
+</html>
