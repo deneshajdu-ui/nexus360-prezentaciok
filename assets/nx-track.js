@@ -25,6 +25,23 @@
     }
   } catch (e) {}
   window.nxSajatEszkoz = sajat;
+
+  // a követett link (n8n) kattintás-azonosítót tesz a címbe (nx_k): saját eszközön ezt visszajelezzük,
+  // így a linkkövetés ezt a megnyitást sehova nem naplózza; a címsorból mindenkinél eltávolítjuk
+  var nxK = (/[?&]nx_k=([0-9A-Za-z_-]{1,40})(?:&|$)/.exec(location.search) || [])[1];
+  if (nxK) {
+    try {
+      var tisztaQ = location.search.replace(/([?&])nx_k=[^&]*(&|$)/, function (m, a, b) { return b ? a : ''; }).replace(/[?&]$/, '');
+      history.replaceState(history.state, '', location.pathname + tisztaQ + location.hash);
+    } catch (e) {}
+    if (sajat) {
+      try {
+        var nxP = location.pathname.split('/').filter(Boolean).slice(0, 2).join('/');
+        (new Image()).src = 'https://nexus360hu.app.n8n.cloud/webhook/prezentacio-sajat?k=' + encodeURIComponent(nxK) + '&p=' + encodeURIComponent(nxP);
+      } catch (e) {}
+    }
+  }
+
   if (sajat) return; // a PostHog be sem töltődik, így ez a megnyitás sehol nem jelenik meg
   var KEY = 'phc_tZFKPvUU9XJCPjTedwdTLmYvgBWN97tkPNtJQFb4xQBi';
   var HOST = 'https://eu.i.posthog.com';
