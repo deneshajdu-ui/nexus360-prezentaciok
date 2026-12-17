@@ -86,6 +86,12 @@ html:not(.m):not(.nx-m) .pcard .price{font-size:46px}
 html:not(.m):not(.nx-m) .pcard .foot{font-size:16.5px}
 html.m .pricegrid,html.nx-m .pricegrid{grid-template-columns:1fr}
 html.m .pcard .price{font-size:32px}
+
+.ctawrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.ctawrap .cta{margin-top:28px}
+.ctasub{font-family:'JetBrains Mono';font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+html:not(.m):not(.nx-m) .ctawrap .cta{font-size:22px;padding:20px 40px}
+html:not(.m):not(.nx-m) .ctasub{font-size:15px}
 </style>
 <script>/* NEXUS360 – automatikus asztali / mobil nézet.
    A <head>-ben, defer nélkül kell betölteni (a nx-mobil.css után). */
@@ -613,7 +619,7 @@ html:not(.m) .grid2:has(img[src*="rendelo"]){grid-template-columns:.8fr 1.25fr!i
  <div>
   <div class="kick rv">Következő lépés</div>
   <h2 class="rv d1">Minden kiállításunk megmarad.<br><span class="hl">Évek múlva is bejárható.</span></h2>
-    <a class="cta rv d3" href="https://calendar.app.google/zFH8etA7r1gQPKPB7" target="_blank" rel="noopener">Nézzük meg, hogyan működne nálunk</a>
+    <div class="ctawrap rv d3"><a class="cta" href="https://calendar.app.google/zFH8etA7r1gQPKPB7" target="_blank" rel="noopener">Nézzük meg, hogyan működne nálunk <span aria-hidden="true">→</span></a><p class="ctasub">30 perces online konzultáció · időpontfoglalás egy kattintással</p></div>
  </div>
  <div class="contactrow rv d4">
   <div><small>Hajdu Dénes, alapító</small><a href="tel:+36704320521" target="_top">+36 70 432 0521</a></div>
