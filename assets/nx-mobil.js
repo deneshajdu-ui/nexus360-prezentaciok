@@ -44,7 +44,7 @@
     }
     racs(); setTimeout(racs, 800);
     var bar = document.createElement('div'); bar.className = 'nxprog'; document.body.appendChild(bar);
-    var top = document.createElement('button'); top.className = 'nxtop'; top.setAttribute('aria-label', 'Vissza a tetejére'); top.textContent = '↑';
+    var top = document.createElement('button'); top.className = 'nxtop'; top.setAttribute('aria-label', ({de:'Nach oben',en:'Back to top'})[(document.documentElement.lang||'').slice(0,2)]||'Vissza a tetejére'); top.textContent = '↑';
     top.onclick = function () { window.scrollTo({ top: 0, behavior: 'smooth' }); }; document.body.appendChild(top);
 
     var io = new IntersectionObserver(function (E) {
