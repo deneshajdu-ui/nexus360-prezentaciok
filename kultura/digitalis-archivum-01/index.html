@@ -72,6 +72,20 @@ html.m .author,html.nx-m .author{padding:14px 18px 0;margin:0}
 html:not(.m):not(.nx-m) .final h2{font-size:72px}
 html:not(.m):not(.nx-m) .cta{font-size:20px;padding:18px 34px}
 html:not(.m):not(.nx-m) .contactrow a{font-size:30px}
+
+.pricegrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:6px}
+.pcard{padding:28px 30px;border-radius:16px;background:var(--glass);border:1px solid var(--line)}
+.pcard:first-child{border-color:rgba(43,0,255,.7);box-shadow:0 18px 40px -22px rgba(43,0,255,.8)}
+.pcard .n{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--tealL);display:block;margin-bottom:10px}
+.pcard .price{font-family:Outfit;font-weight:600;font-size:40px;letter-spacing:-.02em;color:#fff;margin-bottom:14px}
+.pcard .price small{font-size:20px;font-weight:400;color:var(--mute)}
+.pcard .pfor{font-size:14px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em;font-family:'JetBrains Mono';margin-bottom:12px}
+.pcard ul.ls{gap:12px}
+.pcard .foot{margin-top:16px;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+html:not(.m):not(.nx-m) .pcard .price{font-size:46px}
+html:not(.m):not(.nx-m) .pcard .foot{font-size:16.5px}
+html.m .pricegrid,html.nx-m .pricegrid{grid-template-columns:1fr}
+html.m .pcard .price{font-size:32px}
 </style>
 <script>/* NEXUS360 – automatikus asztali / mobil nézet.
    A <head>-ben, defer nélkül kell betölteni (a nx-mobil.css után). */
@@ -442,7 +456,7 @@ html:not(.m) .grid2:has(img[src*="rendelo"]){grid-template-columns:.8fr 1.25fr!i
   <div class="card rv d2"><span class="n">02</span><h3>Kiszámíthatóság</h3><p>Egy éves díj, előre ismert ár minden kiállításra.</p></div>
   <div class="card rv d3"><span class="n">03</span><h3>Elérés</h3><p>Bárhonnan, bármikor, akadálymentesen.</p></div>
   <div class="card rv d3"><span class="n">04</span><h3>Oktatás</h3><p>Tanórába építhető tér, évek múlva is.</p></div>
-  <div class="card rv d4"><span class="n">05</span><h3>Beszámolás</h3><p>Dokumentáció és éves statisztika.</p></div>
+  <div class="card rv d4"><span class="n">05</span><h3>Beszámolás</h3><p>Dokumentáció és éves statisztika bejárásonként.</p></div>
  </div>
 </div>
 </section>
@@ -473,7 +487,7 @@ html:not(.m) .grid2:has(img[src*="rendelo"]){grid-template-columns:.8fr 1.25fr!i
 <div class="w">
  <h2 class="rv d1">Így működik <span class="hl">az archívum</span></h2>
  <div class="split rv d2">
-  <div><h3>Az éves díjban</h3><ul class="ls g"><li><span>Legfeljebb 10 bejárás folyamatos tárolása és elérhetősége</span></li><li><span>Éves statisztika: hányan nézték, mennyi ideig</span></li><li><span>Kiszállás Magyarországon minden szkenneléshez</span></li></ul></div>
+  <div><h3>Az éves díjban</h3><ul class="ls g"><li><span>Legfeljebb 10 bejárás folyamatos tárolása és elérhetősége</span></li><li><span>Éves statisztika bejárásonként: hányan nézték, mennyi ideig</span></li><li><span>Kiszállás Magyarországon minden szkenneléshez</span></li></ul></div>
   <div><h3>Kiállításonként</h3><ul class="ls g"><li><span>Szkennelés kedvezményes, előre ismert négyzetméteráron</span></li><li><span>10 infópont elhelyezése, a tartalmat az intézmény adja</span></li><li><span>A kiállítás az archívumba kerül, és ott is marad</span></li></ul></div>
  </div>
  <p class="note rv d3">Hogy hány kiállítást digitalizálnak egy évben, azt az intézmény dönti el.</p>
@@ -518,7 +532,7 @@ html:not(.m) .grid2:has(img[src*="rendelo"]){grid-template-columns:.8fr 1.25fr!i
  <div>
   <div class="kick rv">02 · Elérés</div>
   <h2 class="rv d1">Azoknak is nyitva, <span class="hl">akik nem jutnak el</span></h2>
-  <ul class="ls g rv d2"><li><span>Weboldalba ágyazva, linkként vagy QR-kóddal megosztható.</span></li><li><span>Akadálymentes hozzáférés azoknak, akik fizikailag nem jutnak el.</span></li><li><span>Többnyelvű bejárás külföldi közönségnek és turisztikai partnereknek.</span></li><li><span>Ha a tartalom miatt szükséges, csak linkkel vagy jelszóval elérhető.</span></li></ul>
+  <ul class="ls g rv d2"><li><span>Weboldalba ágyazva, linkként vagy QR-kóddal megosztható.</span></li><li><span>Akadálymentes hozzáférés azoknak, akik fizikailag nem jutnak el.</span></li><li><span>Ha a tartalom miatt szükséges, csak linkkel vagy jelszóval elérhető.</span></li></ul>
  </div>
  <div class="fr nat rv d2"><img src="img/zenehaza.jpg" alt="Magyar Zene Háza – Hangdimenziók állandó kiállítás"></div>
 </div>
@@ -529,7 +543,7 @@ html:not(.m) .grid2:has(img[src*="rendelo"]){grid-template-columns:.8fr 1.25fr!i
  <div>
   <div class="kick rv">03 · Oktatás és múzeumpedagógia</div>
   <h2 class="rv d1">Tanórán is <span class="hl">bejárható kiállítás</span></h2>
-  <ul class="ls g rv d2"><li><span><b>Látogatás előtt</b>A pedagógus előre bejárja, megtervezi az órát, a diákok felkészülnek.</span></li><li><span><b>Látogatás után</b>Visszatérhetnek a térbe, és feldolgozhatják a látottakat.</span></li><li><span><b>Távoli tanóra</b>Vidéki és határon túli iskolák is használhatják.</span></li><li><span><b>Vezetett útvonalak és feladatok</b>Korosztályonként vagy témánként, kvízzel, feladatsorral.</span></li></ul>
+  <ul class="ls g rv d2"><li><span><b>Látogatás előtt</b>A pedagógus előre bejárja, megtervezi az órát, a diákok felkészülnek.</span></li><li><span><b>Látogatás után</b>Visszatérhetnek a térbe, és feldolgozhatják a látottakat.</span></li><li><span><b>Távoli tanóra</b>Vidéki és határon túli iskolák is használhatják.</span></li></ul>
  </div>
  <div class="fr nat rv d2"><img src="img/emlekhely.jpg" alt="József Attila Emlékhely"></div>
 </div>
@@ -568,29 +582,16 @@ html:not(.m) .grid2:has(img[src*="rendelo"]){grid-template-columns:.8fr 1.25fr!i
  <div class="rv d2"><img style="width:100%;height:auto;display:block" src="img/eszkozok.png" alt="Ugyanaz a bejárás számítógépen, laptopon, tableten, telefonon és VR-szemüvegen"></div>
 </div>
 </section>
-<!-- 15 -->
-<section class="" data-sec="Hőtérkép" data-note="">
-<div class="w grid2" style="grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)">
- <div>
-  <div class="kick rv">Mérhető érdeklődés</div>
-  <h2 class="rv d1">Hőtérkép: <span class="hl">mit néznek?</span></h2>
-  <ul class="ls g rv d2"><li><span>A digitális kiállításban látszik, hol töltenek több időt, mire kattintanak.</span></li><li><span>Adat a kiállítás finomításához és a következő tervezéséhez.</span></li><li><span>Számszerű tartalom a támogatói beszámolóba.</span></li></ul>
-  <p class="note rv d3">Az online látogatók viselkedését mutatja, nem a teremben járókét.</p>
- </div>
- <div class="fr dh nat rv d2"><img src="img/almok-hoterkep.jpg" alt="Szemléltető hőtérkép az Álmok Álmodói 20 felülnézetén"></div>
-</div>
-</section>
 <!-- 16 -->
 <section class="" data-sec="Díjak" data-note="">
 <div class="w">
  <div class="kick rv">Díjak</div>
- <h2 class="rv d1">Egyszerű, <span class="hl">előre tervezhető</span></h2>
- <div class="cards c3" style="margin-top:10px">
-  <div class="card rv d2"><span class="n">Éves díj</span><h3>380 000 Ft + áfa / év</h3><p>10 bejárás tárolása, éves statisztika, kiszállás Magyarországon.</p></div>
-  <div class="card rv d3"><span class="n">Kiállítás szkennelése</span><h3>580 Ft/m² + áfa</h3><p>10 infóponttal. 200 m²-ig egységes díj: 116 000 Ft + áfa.</p></div>
-  <div class="card rv d4"><span class="n">Példa</span><h3>500 m²: 290 000 Ft + áfa</h3><p>Egy átlagos időszaki kiállítás, kiszállással és 10 infóponttal együtt.</p></div>
+ <h2 class="rv d1">Két összetevő, <span class="hl">előre tervezhető</span></h2>
+ <div class="pricegrid rv d2">
+  <div class="pcard"><span class="n">01 · Éves díj</span><div class="price">380 000 Ft <small>+ áfa / év</small></div><p class="pfor">Ezért kapják:</p><ul class="ls g"><li><span><b>10 bejárás tárolása</b>Az archívum minden kiállítása folyamatosan elérhető.</span></li><li><span><b>Éves statisztika bejárásonként</b>Hányan nézték, mennyi ideig.</span></li><li><span><b>Kiszállás Magyarországon</b>Minden szkenneléshez, külön díj nélkül.</span></li></ul></div>
+  <div class="pcard"><span class="n">02 · Kiállítás szkennelése</span><div class="price">580 Ft/m² <small>+ áfa</small></div><p class="pfor">Kiállításonként benne:</p><ul class="ls g"><li><span><b>10 infópont</b>Szöveg, kép, videó a tárgyak mellett. A tartalmat az intézmény adja.</span></li><li><span><b>Felmérés, feldolgozás, archiválás</b>A kész bejárás az archívumba kerül.</span></li></ul><p class="foot">200 m²-ig egységes díj: 116 000 Ft + áfa.</p></div>
  </div>
- <p class="note rv d4">A szerződéses év az aláírás napjától indul. Hűségidő nincs: az aktuális év végére, legalább 15 nappal előtte, írásban felmondható.</p>
+ <p class="note rv d3"><b>Nincs hűségidő.</b> Az archívum évente megújul, és a következő évre lemondható.</p>
 </div>
 </section>
 <!-- 17 -->
@@ -598,7 +599,7 @@ html:not(.m) .grid2:has(img[src*="rendelo"]){grid-template-columns:.8fr 1.25fr!i
 <div class="w">
  <h2 class="rv d1">Hogyan dolgozunk, <span class="hl">és miért számít az időzítés</span></h2>
  <div class="cards c4" style="margin-top:6px">
-  <div class="card rv d2"><span class="n">01</span><h3>Jelzik a kiállítást</h3><p>Legalább 3 héttel előre, hogy időben egyeztessünk.</p></div>
+  <div class="card rv d2"><span class="n">01</span><h3>Időpont-egyeztetés</h3><p>Az új kiállítást legalább 3 héttel a szkennelés előtt jelzik, és közösen kiválasztjuk az időpontot.</p></div>
   <div class="card rv d2"><span class="n">02</span><h3>Felmérés zárvatartáskor</h3><p>A látogatókat nem zavarja, a tárgyakhoz nem nyúlunk, vaku nem kell.</p></div>
   <div class="card rv d3"><span class="n">03</span><h3>Feldolgozás, infópontok</h3><p>A szöveget, hangot, képet az intézmény adja, mi elhelyezzük.</p></div>
   <div class="card rv d3"><span class="n">04</span><h3>Az archívumba kerül</h3><p>Megosztható link a futás alatt, megőrzött bejárás utána.</p></div>
