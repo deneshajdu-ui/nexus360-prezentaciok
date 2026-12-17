@@ -87,6 +87,9 @@ html:not(.m):not(.nx-m) .pcard .foot{font-size:16.5px}
 html.m .pricegrid,html.nx-m .pricegrid{grid-template-columns:1fr}
 html.m .pcard .price{font-size:32px}
 
+.tour .mpopen{position:absolute;inset:0;z-index:6;display:block;cursor:pointer}
+.tour .mpopen span{position:absolute;right:14px;bottom:14px;font-family:'JetBrains Mono';font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#fff;padding:8px 12px;border-radius:999px;background:rgba(43,0,255,.9);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.tour .mpopen:hover span{background:#2b00ff}
 .ctawrap{display:flex;flex-direction:column;align-items:center;gap:14px}
 .ctawrap .cta{margin-top:28px}
 .ctasub{font-family:'JetBrains Mono';font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
@@ -611,15 +614,15 @@ const S=[...document.querySelectorAll('#deck section')],N=S.length;let idx=-1;
 const pad=n=>String(n).padStart(2,'0');document.getElementById('tot').textContent=pad(N);
 // A beágyazások a Matterport saját kezdőképével jelennek meg (play=0); a 3D csak kattintásra indul.
 function tour(t,on){const f=t.querySelector('iframe');
- if(on&&!f){const x=document.createElement('iframe');x.src='https://my.matterport.com/show/?m='+t.dataset.m+'&play=0&qs=1';x.loading='lazy';x.allow='autoplay; fullscreen; web-share; xr-spatial-tracking';x.setAttribute('frameborder','0');x.setAttribute('allowfullscreen','');x.title='Élő bejárás';t.appendChild(x)}}
+ if(on&&!f){const x=document.createElement('iframe');x.src='https://my.matterport.com/show/?m='+t.dataset.m+'&play=0&qs=1';x.loading='lazy';x.allow='autoplay; fullscreen; web-share; xr-spatial-tracking';x.setAttribute('frameborder','0');x.setAttribute('allowfullscreen','');x.title='Élő bejárás';x.tabIndex=-1;t.appendChild(x);const o=document.createElement('a');o.className='mpopen';o.href='https://my.matterport.com/show/?m='+t.dataset.m+'&play=1&qs=1';o.target='_blank';o.rel='noopener';o.setAttribute('aria-label','3D bejárás megnyitása új lapon');o.innerHTML='<span>Megnyitás új lapon ↗</span>';t.appendChild(o)}}
 /* megnyitásnak az számít, ha a séta legalább 8 mp-ig látható (a séták eleve betöltve vannak) */
 function seen(t,on){clearTimeout(t._mt);if(on&&!t._sent)t._mt=setTimeout(()=>{t._sent=1;try{window.posthog&&posthog.capture('matterport_megnyitva',{seta:'https://my.matterport.com/show/?m='+t.dataset.m})}catch(e){}},8000)}
 document.querySelectorAll('div.tour').forEach(t=>tour(t,true));
-document.querySelectorAll('div.tour').forEach(t=>t.addEventListener('click',()=>tour(t,true)));
+
 const ST=document.getElementById('stage');function fit(){if(document.documentElement.classList.contains('nx-m')){document.documentElement.classList.add('m');ST.removeAttribute('style');return}const m=innerWidth<=900||innerHeight<=500;document.documentElement.classList.toggle('m',m);if(m){ST.style.width=innerWidth+'px';ST.style.height=innerHeight+'px';ST.style.transform='none';return}const k=Math.min(innerHeight/900,innerWidth/1280);ST.style.width=(innerWidth/k)+'px';ST.style.height=(innerHeight/k)+'px';ST.style.transform='scale('+k+')'}addEventListener('resize',fit);fit();
 function TW(i){return S.map((s,k)=>k).filter(k=>k>=i&&k<=i+1&&S[k].querySelector('.tour'))}
 function fromHash(){const m=/^#dia-(\d+)$/.exec(location.hash);return m?Math.min(N-1,Math.max(0,+m[1]-1)):0}
-function go(i,push=true){i=Math.max(0,Math.min(N-1,i));if(i===idx)return;if(idx>=0&&!document.documentElement.classList.contains('nx-m'))S[idx].querySelectorAll('div.tour iframe').forEach(f=>{f.src=f.src});idx=i;const tw=TW(i);
+function go(i,push=true){i=Math.max(0,Math.min(N-1,i));if(i===idx)return;idx=i;const tw=TW(i);
  S.forEach((s,k)=>{s.classList.toggle('on',k===i);s.querySelectorAll('video').forEach(v=>{try{k===i?v.play().catch(()=>{}):v.pause()}catch(e){}});s.querySelectorAll('.tour').forEach(t=>seen(t,k===i))});S[i].scrollTop=0;if(push&&!document.documentElement.classList.contains('nx-m')){try{history.replaceState(null,'',location.pathname+location.search+'#dia-'+(i+1))}catch(e){}}
  document.getElementById('cur').textContent=pad(i+1);document.getElementById('bar').style.width=((i+1)/N*100)+'%';
  document.getElementById('secn').textContent=S[i].dataset.sec||'';
