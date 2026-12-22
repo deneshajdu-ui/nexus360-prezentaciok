@@ -89,7 +89,7 @@ def main():
         a, minta=a.get("minta", False), elonezet=a.get("elonezet", False), noindex=a.get("noindex", True), allapot=a.get("allapot", "elado"), kiado=kiado, ingatlan=ingatlan,
         kicker=kicker, rovid=a.get("rovid_fejlec") or rovid_lab, rovid_lab=rovid_lab, ar_szoveg=ar_szoveg,
         ar_rovid=ar_rovid, ar_al=ar_al, fotok=fotok, alaprajz=alaprajz, makett=makett,
-        video=video or (be / "video.mp4").exists(), hero=hero, title=title, meta=meta, oldal_id=slug,
+        video=video or (be / "video.mp4").exists(), hero=hero, title=title, meta=meta, oldal_id=a.get("oldal_id") or slug,
         savok=a.get("savok", []), kornyek=a.get("kornyek"), kiemelesek=a.get("kiemelesek", []),
         helyisegek=a.get("helyisegek", []), telefon=a.get("telefon"), tenyek=a.get("tenyek", []),
         reszletek=a.get("reszletek", []), leiras=a.get("leiras", []), leiras_cim=a.get("leiras_cim", hely),
