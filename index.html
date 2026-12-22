@@ -77,7 +77,7 @@ h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .5em}h1{font-size:clamp(3
 <section class="band hero">
   <div class="wrap">
     <div>
-      <h1>Bárhonnan bejárható</h1>
+      <h1>Csak a komoly érdeklődők jelentkeznek</h1>
       <p class="kicker">Eladó és kiadó ingatlanoknak</p>
       <p class="lead">3D virtuális séta, fotók és alaprajz egyetlen felvételből.</p>
       <div class="ctas"><a class="btn pink" href="#kalkulator">Megnézem az árat <svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#fff"/><path d="M7 13 13 7M8.2 7H13v4.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn" href="#minta">Megnézem a mintát <svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#fff"/><path d="M7 13 13 7M8.2 7H13v4.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
@@ -723,5 +723,6 @@ document.getElementById('wX').onclick=close;addEventListener('keydown',e=>{if(e.
 .wa svg *{fill:#fff}
 </style>
 <script>(()=>{const w=document.querySelector('.wa'),h=document.querySelector('.hero');if(!w)return;const f=()=>{const lim=h?h.offsetTop+h.offsetHeight-80:innerHeight*.8;w.classList.toggle('on',scrollY>lim)};addEventListener('scroll',f,{passive:true});f()})();</script>
+<style>.hero h1{font-size:clamp(36px,4.6vw,64px)!important;line-height:1.05!important;letter-spacing:-.01em}</style>
 </body>
 </html>
