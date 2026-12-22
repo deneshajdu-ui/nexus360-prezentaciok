@@ -81,7 +81,7 @@ def main():
     head = env.from_string(open(ITT / "_head.html", encoding="utf-8").read())
     tail = env.from_string(open(ITT / "_tail.html", encoding="utf-8").read())
 
-    title = a.get("title") or f"{'Kiadó' if kiado else 'Eladó'} {ingatlan} – {hely} · {rovid_lab}"
+    title = a.get("title") or f"{a['cim']} · {kicker}"
     meta = a.get("meta") or (a["leiras"][0][:155] if a.get("leiras") else title)
     hero = a.get("hero") or (fotok[0]["f"] if fotok else "01")
     ctx = dict(
