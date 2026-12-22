@@ -1,0 +1,16 @@
+{
+ "slug":"heviz-minta","minta":true,"tipus":"Eladó","ingatlan":"lakás","telepules":"Hévíz",
+ "rovid":"25 m² + terasz · Hévíz","rovid_fejlec":"Hévíz · 25 m² + terasz",
+ "cim":"Lakás 50 méterre a Hévízi-tótól","alcim":"25 m² + saját terasz · 1. emelet · újszerű berendezéssel",
+ "ar":62500000,"terulet":25,"matterport":"afUFaEUgvxZ",
+ "tenyek":[{"ikon":"terulet","cim":"25 m²","al":"Alapterület"},{"ikon":"haz","cim":"1 szoba","al":"Nyitott konyhával"},{"ikon":"terasz","cim":"Terasz","al":"Saját, a szobából nyílik"},{"ikon":"emelet","cim":"1. emelet","al":"Szint"},{"ikon":"parkolo","cim":"Fedett","al":"Parkoló"},{"ikon":"viz","cim":"50 m","al":"A tóig"}],
+ "leiras_cim":"Hévíz közepén, a sétálóutcában",
+ "leiras":["Eladó ez az újszerűen berendezett lakás Hévíz központjában, a tótól mindössze 50 méterre. Az első emeleten van, a sétálóutcában, így a tófürdő, a kávézók és az éttermek is pár lépésre vannak.","A 25 négyzetméteres lakásban egy világos szoba van nyitott konyhával, külön fürdőszoba és előszoba. A szobából saját terasz nyílik, ahol egy négyszemélyes asztal is kényelmesen elfér. A berendezés új, a konyha teljesen felszerelt, az autónak fedett parkoló jár. A fűtés házközponti, egyedi méréssel, a közös költség kedvező, és a vízdíjat is tartalmazza."],
+ "kiemelesek":["50 méter a Hévízi-tóig","Saját terasz","Új, modern berendezés","Teljesen felszerelt konyha","Fedett parkoló","Klíma"],
+ "reszletek":[["Ár","62 500 000 Ft"],["Négyzetméterár","2,5 millió Ft/m²"],["Fűtés","Házközponti, egyedi méréssel"],["Rezsi","Kedvező"],["Közös költség","Kedvező, a vízdíjat is tartalmazza"],["Költözhető","Megegyezés szerint"],["Parkolás","Fedett parkoló"]],
+ "foto_feliratok":["Szoba","Szoba és konyha","Szoba","Szoba","Ablak","Étkező","Szoba","Szoba","Szoba","Szoba","Konyha","Konyha","Konyha","Konyha","Fürdőszoba","Fürdőszoba","Kilátás a teraszról","Terasz","Terasz","Nappali rész"],
+ "foto_sorrend":[1,17,12,18,15,5,20,2],
+ "savok":[{"f":"18","k":"Kültér","c":"Saját terasz"},{"f":"12","k":"Konyha","c":"Teljesen felszerelt, új konyha"}],
+ "helyisegek":["Szoba 5,24 × 2,82 m","Konyha 2,36 × 2,11 m","Fürdőszoba 1,47 × 2,11 m","Előszoba 1,54 × 1,39 m","Terasz"],
+ "kornyek":{"cim":"A sétálóutcában, a tó mellett","bbox":"17.1760,46.7810,17.2000,46.7945","felirat":"Hévíz központja, a tó mellett","tavolsagok":[["Hévízi-tó, tófürdő","50 m"],["Sétálóutca, kávézók, éttermek","a ház előtt"]]}
+}
