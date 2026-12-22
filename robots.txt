@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /ajanlat/
+Disallow: /atadas/
+Disallow: /s/
+Disallow: /sl/
 Sitemap: https://ingatlanprezi.nexus360.hu/sitemap.xml
