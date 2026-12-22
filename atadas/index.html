@@ -51,6 +51,16 @@ ol.steps{margin:0;padding-left:20px}ol.steps li{margin:6px 0}
 .foot a{color:var(--b);text-decoration:none}
 .err{text-align:center;padding:40px 22px}
 .opts{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}.opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}.opt input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--b)}.opt b{display:block;font:700 15px Montserrat,sans-serif}.opt small{color:var(--mut);font-size:13px}.opt.on{border-color:var(--b);background:#F4F2FF}
+.arnow{font:800 20px Montserrat,sans-serif;margin:2px 0 14px}
+.arrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.arrow input{flex:1 1 160px;min-width:0;height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:16px Roboto,sans-serif;color:var(--ink);background:#FAFAFC}
+.arrow select{height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 10px;font:14px Roboto,sans-serif;background:#FAFAFC;color:var(--ink)}
+.arconf{margin-top:12px;padding:12px 14px;border-radius:14px;background:#F4F2FF;border:1.5px solid var(--b)}
+.arconf p{margin:0 0 10px}
+.hist{margin:16px 0 0;padding:0;list-style:none}.hist li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.hist li span{color:var(--mut)}
+.stab{width:100%;border-collapse:collapse;font-size:13.5px}.stab th,.stab td{padding:8px 6px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}.stab th:first-child,.stab td:first-child{text-align:left;white-space:normal}.stab thead th{border-top:0;color:var(--mut);font:700 11.5px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#FFF3C4;color:#6b5200;font-size:11px;font-weight:600}
 .hide{display:none!important}
 @media (max-width:560px){.hero h1{font-size:23px}.card{padding:18px 16px}.f .btn{padding:0 11px}}
 </style>
@@ -81,9 +91,30 @@ ol.steps{margin:0;padding-left:20px}ol.steps li{margin:6px 0}
   </section>
 
   <section class="card hide" id="sWeb">
-    <h2>A lakás weboldala</h2>
+    <h2>Az ingatlan weboldala</h2>
     <p class="lead">Ezt a linket megoszthatja a közösségi oldalakon, vagy elküldheti az érdeklődőknek.</p>
     <div class="linkrow"><input id="webLink" readonly aria-label="A weboldal linkje"><button class="btn" data-copy="webLink">Link másolása</button><a class="btn ghost" id="webOpen" target="_blank" rel="noopener">Megnyitás</a></div>
+  </section>
+
+  <section class="card hide" id="sAr">
+    <h2>Ármódosítás</h2>
+    <p class="lead">Ha változik az ár, itt írhatja át. Az ingatlan weboldala néhány percen belül frissül.</p>
+    <div class="arnow" id="arMost"></div>
+    <div class="arrow"><input id="arIn" inputmode="decimal" autocomplete="off" aria-label="Új ár"><select id="arEgys" aria-label="Mértékegység"><option value="m">millió Ft</option><option value="f">Ft</option></select><button class="btn" id="arGo">Módosítom</button></div>
+    <div class="arconf hide" id="arConf"><p id="arConfTxt"></p><div class="arrow"><button class="btn" id="arIgen">Igen, ez az új ár</button><button class="btn ghost" id="arMegse">Mégsem</button></div></div>
+    <div class="note" id="arNote"></div>
+    <p class="note">Az ingatlan.com-on és a többi hirdetési oldalon az árat Önnek kell átírnia, oda mi nem látunk be.</p>
+    <ul class="hist" id="arHist"></ul>
+  </section>
+
+  <section class="card hide" id="sStat">
+    <h2>Havi statisztika</h2>
+    <p class="lead">Hónapról hónapra, hányan nézték meg az ingatlan weboldalát, és mit csináltak rajta. A hónap utolsó napján zárul, addig a számok folyamatosan frissülnek.</p>
+    <div class="scroll" id="statWeb"></div>
+    <div id="statHird" class="hide">
+      <div class="grp">Facebook és Instagram hirdetés</div>
+      <div class="scroll" id="statHirdT"></div>
+    </div>
   </section>
 
   <section class="card hide" id="sFiles">
@@ -144,6 +175,34 @@ function tarolas(d){var T=d.tarolas||{};if(!T.nyitva||d.teszt)return;
   $('tarGo').onclick=function(){var v=(document.querySelector('input[name=tar]:checked')||{}).value;if(!v)return;$('tarGo').disabled=true;$('tarNote').textContent='Küldés…';
     fetch(API+'ip-tarolas',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({k:k,valasztas:v})}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){$('tarNote').textContent=j.uzenet||'Köszönjük, rögzítettük.';$('tarOpts').classList.add('hide');$('tarGo').classList.add('hide')}else{$('tarNote').textContent=(j&&j.hiba)||'Nem sikerült elküldeni, kérjük, próbálja újra.';$('tarGo').disabled=false}}).catch(function(){$('tarNote').textContent='Nem sikerült elküldeni, kérjük, próbálja újra.';$('tarGo').disabled=false})}}
 if(k.length<16){hiba(false);return}
+function per(a,b){var x=String(a).split('-'),y=String(b).split('-');if(x.length<3||y.length<3)return a+' – '+b;var R=['jan.','febr.','márc.','ápr.','máj.','jún.','júl.','aug.','szept.','okt.','nov.','dec.'];return x[0]+'. '+R[+x[1]-1]+' '+(+x[2])+'–'+(x[1]===y[1]?'':R[+y[1]-1]+' ')+(+y[2])+'.'}
+function ftx(n,kiado){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(kiado?' Ft/hó':' Ft')}
+function extra(){fetch(API+'ip-atadas-extra?k='+encodeURIComponent(k),{cache:'no-store'}).then(function(r){return r.json()}).then(function(x){
+  if(!x||!x.ok)return;
+  if(x.web&&x.ar){var kiado=!!x.kiado;$('arMost').textContent='Jelenlegi ár: '+ftx(x.ar,kiado);
+    if(kiado){$('arEgys').innerHTML='<option value="f">Ft/hó</option>'}
+    $('arHist').innerHTML=(x.tortenet||[]).slice().reverse().map(function(t){return'<li><b>'+ftx(t.ar,kiado)+'</b><span>'+(t.tipus==='kezdo'?'kiinduló ár, ':'ármódosítás, ')+dt(t.datum)+'</span></li>'}).join('');
+    var uj=0;
+    $('arGo').onclick=function(){var v=parseFloat(String($('arIn').value).replace(/\s/g,'').replace(',','.'));$('arNote').textContent='';
+      if(!(v>0)){$('arNote').textContent='Kérjük, adja meg az új árat.';return}
+      uj=Math.round($('arEgys').value==='m'?v*1e6:v);
+      $('arConfTxt').textContent='Az új ár: '+ftx(uj,kiado)+'. Ez így helyes?';$('arConf').classList.remove('hide')};
+    $('arMegse').onclick=function(){$('arConf').classList.add('hide')};
+    $('arIgen').onclick=function(){var b=this;b.disabled=true;$('arNote').textContent='Mentés…';
+      fetch(API+'ip-armodositas',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({k:k,ar:uj})}).then(function(r){return r.json()}).then(function(j){b.disabled=false;
+        if(j&&j.ok){$('arConf').classList.add('hide');$('arIn').value='';$('arNote').textContent='Rögzítettük: az új ár '+j.ujTxt+'. A weboldal néhány percen belül frissül, és e-mailben is visszaigazoljuk.';extra()}
+        else{$('arNote').textContent=(j&&j.hiba)||'Nem sikerült menteni, kérjük, próbálja újra.'}}).catch(function(){b.disabled=false;$('arNote').textContent='Nem sikerült menteni, kérjük, próbálja újra.'})};
+    show('sAr')}
+  var S=x.stat||[],h='';
+  if(x.web){
+    h=S.length?'<table class="stab"><thead><tr><th>Időszak</th><th>Látogatás</th><th>3D séta</th><th>Galéria</th><th>Videó</th><th>Megosztás</th><th>Érdeklődés</th><th>Telefon</th></tr></thead><tbody>'+S.map(function(r){return'<tr><td>'+per(r.tol,r.ig)+(r.folyamatban?'<span class="tag">folyamatban</span>':'')+'</td><td>'+r.megnyitas+'</td><td>'+r.seta+'</td><td>'+r.galeria+'</td><td>'+r.video+'</td><td>'+r.megosztas+'</td><td>'+r.erdeklodes+'</td><td>'+r.telefon+'</td></tr>'}).join('')+'</tbody></table>':'<p class="empty">Az első adatok a weboldal indulása után jelennek meg.</p>';
+    $('statWeb').innerHTML=h}
+  else $('statWeb').classList.add('hide');
+  if(x.hirdetes){var H=x.hirdetesSorok||[];
+    $('statHirdT').innerHTML=H.length?'<table class="stab"><thead><tr><th>Időszak</th><th>Elérés</th><th>Megjelenés</th><th>Kattintás</th><th>Érdeklődő</th></tr></thead><tbody>'+H.slice().reverse().map(function(r){return'<tr><td>'+per(r.tol||'',r.ig||'')+(r.folyamatban?'<span class="tag">folyamatban</span>':'')+'</td><td>'+(r.eleres||0)+'</td><td>'+(r.megjelenes||0)+'</td><td>'+(r.kattintas||0)+'</td><td>'+(r.erdeklodo||0)+'</td></tr>'}).join('')+'</tbody></table>':'<p class="empty">A hirdetés adatai a kampány indulása után jelennek meg.</p>';
+    $('statHird').classList.remove('hide')}
+  if(x.web||x.hirdetes)show('sStat');
+}).catch(function(){})}
 fetch(API+'ip-atadas?k='+encodeURIComponent(k),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
   if(!d||!d.ok){hiba(d&&d.lejart);return}
   if(d.teszt)show('teszt');
@@ -168,6 +227,7 @@ fetch(API+'ip-atadas?k='+encodeURIComponent(k),{cache:'no-store'}).then(function
     show('sFiles');
   }
   $('minta').checked=!!d.minta;show('sMinta');
+  if(!d.szunetel)extra();
 }).catch(function(){hiba(false)});
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-copy]');if(!b)return;var i=$(b.getAttribute('data-copy'));var t=i.value;
   var done=function(){var o=b.textContent;b.textContent='Kimásolva';b.classList.add('ok');setTimeout(function(){b.textContent=o;b.classList.remove('ok')},1600)};
