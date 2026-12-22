@@ -7,7 +7,7 @@
   <div class="wrap">
     <a class="brand" href="#"><i></i>{{ rovid }}</a>
     <nav class="mn" id="mn">
-      <a href="#seta">3D séta</a><a href="#leiras">Leírás</a><a href="#fotok">Fotók</a>{% if alaprajz or makett %}<a href="#alaprajz">Alaprajz</a>{% endif %}{% if kornyek %}<a href="#kornyek">Környék</a>{% endif %}
+      <a href="#seta">3D séta</a>{% if leiras or kiemelesek or reszletek %}<a href="#leiras">Leírás</a>{% endif %}<a href="#fotok">Fotók</a>{% if alaprajz or makett %}<a href="#alaprajz">Alaprajz</a>{% endif %}{% if kornyek %}<a href="#kornyek">Környék</a>{% endif %}
     </nav>
     <button class="shr" type="button" aria-label="Megosztás">{{ IKON_SHR }}</button>
     <span class="hp">{{ ar_rovid }}</span>
@@ -43,7 +43,7 @@
   <div class="tourlinks rv"><a class="chip" href="https://my.matterport.com/show/?m={{ matterport }}" target="_blank" rel="noopener">Megnyitás teljes képernyőn ↗</a>{% if alaprajz %}<a class="chip" href="#alaprajz">Alaprajz</a>{% endif %}<a class="chip" href="#fotok">Fotók</a><button class="chip shrc" type="button">Megosztás</button></div>
 </div></section>
 
-<section class="s" id="leiras"><div class="wrap desc">
+{% if leiras or kiemelesek or reszletek %}<section class="s" id="leiras"><div class="wrap desc">
   <div class="txt">
     <p class="eyebrow rv">Az ingatlanról</p>
     <h2 class="rv">{{ leiras_cim }}</h2>
@@ -61,7 +61,7 @@
 {% if telefon %}    <a class="btn" href="tel:{{ telefon|replace(' ','') }}" style="margin-top:18px">Hívom: {{ telefon }}</a>
 {% endif %}    <a class="btn bl" href="#erdeklodes" style="margin-top:18px">Érdeklődöm</a>
   </aside>
-</div></section>
+</div></section>{% endif %}
 
 {% if savok|length > 0 %}<div class="band"><div class="bg" style="background-image:url(kep/{{ savok[0].f }}.jpg)"></div><div class="cap wrap"><p>{{ savok[0].k }}</p><h3>{{ savok[0].c }}</h3></div></div>{% endif %}
 

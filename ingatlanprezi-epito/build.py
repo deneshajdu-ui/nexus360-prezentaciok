@@ -52,9 +52,10 @@ def main():
         rend = [f"{int(x):02d}" for x in a["foto_sorrend"]]
         fotok = sorted(fotok, key=lambda f: rend.index(f["f"]) if f["f"] in rend else 999)
 
-    alaprajz = (be / "alaprajz.png").exists()
+    ap = next((be / f"alaprajz.{x}" for x in ("png", "jpg", "jpeg", "webp") if (be / f"alaprajz.{x}").exists()), None)
+    alaprajz = ap is not None
     if alaprajz:
-        shutil.copy(be / "alaprajz.png", kep / "alaprajz.png")
+        im = Image.open(ap); im = im.convert("RGBA") if im.mode in ("RGBA", "LA", "P") else im.convert("RGB"); im.thumbnail((2400, 2400)); im.save(kep / "alaprajz.png")
     makett = (be / "makett.jpg").exists()
     if makett:
         im = Image.open(be / "makett.jpg").convert("RGB"); im.thumbnail((1800, 1800)); im.save(kep / "makett.jpg", quality=85)
@@ -76,7 +77,7 @@ def main():
     rovid_lab = a.get("rovid") or (f"{terulet} m² · {hely}" if terulet else hely)
 
     ik = json.load(open(ITT / "ikonok.json", encoding="utf-8"))
-    env = jinja2.Environment(autoescape=True, undefined=jinja2.StrictUndefined)
+    env = jinja2.Environment(autoescape=True, undefined=jinja2.ChainableUndefined)
     body = env.from_string(open(ITT / "_body.html", encoding="utf-8").read())
     head = env.from_string(open(ITT / "_head.html", encoding="utf-8").read())
     tail = env.from_string(open(ITT / "_tail.html", encoding="utf-8").read())
