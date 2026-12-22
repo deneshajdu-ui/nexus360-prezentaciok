@@ -128,7 +128,7 @@ function dt(s){var p=String(s).split('-');return p.length<3?s:p[0]+'. '+HO[+p[1]
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function meret(n){if(!n)return'';if(n>1048576)return(n/1048576).toFixed(1).replace('.',',')+' MB';return Math.max(1,Math.round(n/1024))+' kB'}
 function tipus(f){var m=f.mime||'',n=(f.nev||'').toLowerCase();if(m.indexOf('image/')===0)return'KÉP';if(m.indexOf('video/')===0)return'VIDEÓ';if(m==='application/pdf'||/\.pdf$/.test(n))return'PDF';if(/zip/.test(m))return'ZIP';return'FÁJL'}
-function dl(f){return /^application\/vnd\.google-apps/.test(f.mime)?'https://drive.google.com/open?id='+f.id:'https://drive.google.com/uc?export=download&id='+f.id}
+function dl(f,n){return API+'ip-letoltes?k='+encodeURIComponent(k)+'&id='+encodeURIComponent(f.id)+(n?'&nezet=1':'')}
 function hiba(lejart){$('cim').textContent=lejart?'Ez az oldal már lezárult':'Ez a link nem érvényes';$('alcim').textContent='';if(lejart){$('errCim').textContent='A tárolási idő lejárt';$('errTxt').textContent='A 3D virtuális séta és az anyagok tárolása lezárult. Ha újra szüksége van rájuk, írjon nekünk vagy hívjon, és visszakapcsoljuk.'}show('sErr')}
 
 function tarolas(d){var T=d.tarolas||{};if(!T.nyitva||d.teszt)return;
@@ -160,7 +160,7 @@ fetch(API+'ip-atadas?k='+encodeURIComponent(k),{cache:'no-store'}).then(function
     var g={},order=[];F.forEach(function(f){var c=f.csoport||'';if(!g[c]){g[c]=[];order.push(c)}g[c].push(f)});
     var h='';order.forEach(function(c){var L=g[c];if(c)h+='<div class="grp">'+esc(c)+'</div>';
       var img=L.filter(function(f){return(f.mime||'').indexOf('image/')===0}),oth=L.filter(function(f){return(f.mime||'').indexOf('image/')!==0});
-      if(img.length){h+='<div class="thumbs">'+img.map(function(f){return'<a class="th" href="'+dl(f)+'" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://drive.google.com/thumbnail?id='+encodeURIComponent(f.id)+'&sz=w480" onerror="this.style.visibility=\'hidden\'"><span>'+esc(f.nev)+'</span></a>'}).join('')+'</div>'}
+      if(img.length){h+='<div class="thumbs">'+img.map(function(f){return'<a class="th" href="'+dl(f)+'" download><img loading="lazy" alt="" src="'+dl(f,1)+'" onerror="this.style.visibility=\'hidden\'"><span>'+esc(f.nev)+'</span></a>'}).join('')+'</div>'}
       if(oth.length){h+='<div class="files">'+oth.map(function(f){return'<div class="f"><span class="ic">'+tipus(f)+'</span><span class="t"><b>'+esc(f.nev)+'</b><small>'+meret(f.meret)+'</small></span><a class="btn" href="'+dl(f)+'" target="_blank" rel="noopener">Letöltés</a></div>'}).join('')+'</div>'}
     });
     $('files').innerHTML=h||'<p class="empty">A fájlok feltöltése folyamatban van.</p>';
