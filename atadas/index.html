@@ -181,7 +181,7 @@ function tarolas(d){var T=d.tarolas||{};if(!T.nyitva||d.teszt)return;
   $('tarGo').onclick=function(){var v=(document.querySelector('input[name=tar]:checked')||{}).value;if(!v)return;$('tarGo').disabled=true;$('tarNote').textContent='Küldés…';
     fetch(API+'ip-tarolas',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({k:k,valasztas:v})}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){$('tarNote').textContent=j.uzenet||'Köszönjük, rögzítettük.';$('tarOpts').classList.add('hide');$('tarGo').classList.add('hide')}else{$('tarNote').textContent=(j&&j.hiba)||'Nem sikerült elküldeni, kérjük, próbálja újra.';$('tarGo').disabled=false}}).catch(function(){$('tarNote').textContent='Nem sikerült elküldeni, kérjük, próbálja újra.';$('tarGo').disabled=false})}}
 if(k.length<16){hiba(false);return}
-function per(a,b){var x=String(a).split('-'),y=String(b).split('-');if(x.length<3||y.length<3)return a+' – '+b;var R=['jan.','febr.','márc.','ápr.','máj.','jún.','júl.','aug.','szept.','okt.','nov.','dec.'];return x[0]+'. '+R[+x[1]-1]+' '+(+x[2])+'–'+(x[1]===y[1]?'':R[+y[1]-1]+' ')+(+y[2])+'.'}
+function per(a,b){var x=String(a).split('-'),y=String(b).split('-');if(x.length<3||y.length<3)return a+' – '+b;var R=['jan.','febr.','márc.','ápr.','máj.','jún.','júl.','aug.','szept.','okt.','nov.','dec.'];if(a===b)return x[0]+'. '+R[+x[1]-1]+' '+(+x[2])+'.';return x[0]+'. '+R[+x[1]-1]+' '+(+x[2])+'–'+(x[1]===y[1]?'':R[+y[1]-1]+' ')+(+y[2])+'.'}
 function ftx(n,kiado){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(kiado?' Ft/hó':' Ft')}
 function extra(){fetch(API+'ip-atadas-extra?k='+encodeURIComponent(k),{cache:'no-store'}).then(function(r){return r.json()}).then(function(x){
   if(!x||!x.ok)return;
