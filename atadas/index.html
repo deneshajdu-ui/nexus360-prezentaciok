@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Az anyagai – Ingatlanprezi · NEXUS360</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;color-scheme:light}
+:root{--b:#2B00FF;--g:#E034BA;--ink:#0B0B12;--mut:#55586A;--line:#E2E4EC;--bg:#F4F5F8}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Roboto,"Helvetica Neue",Arial,sans-serif}
+h1,h2,h3,button,.btn,.mo{font-family:Montserrat,"Helvetica Neue",Arial,sans-serif}
+.teszt{background:#FFD84D;color:#1b1b1b;font:600 13px Montserrat,sans-serif;text-align:center;padding:6px 12px}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px;display:flex;flex-direction:column;gap:18px}
+.hero{background:var(--b);color:#fff;border-radius:20px;padding:22px 24px 24px}
+.hrow{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center}
+.logo{font:800 20px Montserrat,sans-serif;letter-spacing:.02em}.hmeta{font-size:13px;opacity:.88}
+.hero h1{margin:16px 0 4px;font-size:28px;line-height:1.15;font-weight:800}
+.hero p{margin:0;opacity:.92}
+.card{background:#fff;border-radius:18px;padding:20px 22px;border:1px solid var(--line)}
+.card h2{margin:0 0 4px;font-size:19px;font-weight:800}
+.card .lead{margin:0 0 14px;color:var(--mut);font-size:14px}
+.embed{position:relative;width:100%;padding-top:62%;border-radius:14px;overflow:hidden;background:#E9EAF0}
+.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.linkrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.linkrow input{flex:1 1 260px;min-width:0;height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:14px Roboto,sans-serif;color:var(--ink);background:#FAFAFC}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--b);color:#fff;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid #D6D8E2}
+.btn.ok{background:var(--g)}
+.grp{margin:16px 0 8px;font:700 12px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.th{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#F0F1F5;text-decoration:none;color:var(--ink)}
+.th img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#E9EAF0}
+.th span{display:block;padding:6px 9px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.files{display:flex;flex-direction:column}
+.f{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.f:first-child{border-top:0}
+.f .ic{flex:none;width:38px;height:38px;border-radius:10px;background:#EEF0FF;color:var(--b);display:flex;align-items:center;justify-content:center;font:800 11px Montserrat,sans-serif}
+.f .t{flex:1;min-width:0}.f .t b{display:block;font-weight:600;font-size:14.5px;overflow-wrap:anywhere}.f .t small{color:var(--mut);font-size:12.5px}
+.f .btn{height:38px;padding:0 14px;font-size:13px}
+.all{margin-top:14px}
+ol.steps{margin:0;padding-left:20px}ol.steps li{margin:6px 0}
+.chk{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.chk input{flex:none;width:22px;height:22px;margin-top:2px;accent-color:var(--b)}
+.note{font-size:13px;color:var(--mut);margin-top:8px;min-height:18px}
+.empty{color:var(--mut);font-size:14px}
+.foot{font-size:12.5px;color:var(--mut);text-align:center;line-height:1.6}
+.foot a{color:var(--b);text-decoration:none}
+.err{text-align:center;padding:40px 22px}
+.opts{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}.opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}.opt input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--b)}.opt b{display:block;font:700 15px Montserrat,sans-serif}.opt small{color:var(--mut);font-size:13px}.opt.on{border-color:var(--b);background:#F4F2FF}
+.hide{display:none!important}
+@media (max-width:560px){.hero h1{font-size:23px}.card{padding:18px 16px}.f .btn{padding:0 11px}}
+</style>
+<style id="n360-betuk">body,input,textarea,select,p,li,td,label,small{font-family:'Roboto',Helvetica,Arial,sans-serif}h1,h2,h3,h4,h5,h6,.logo,.btn,button,.kick,.kpi b,.kpi .v,.sh,.nm,.pr,.tot .big,.top a{font-family:'Montserrat',Helvetica,Arial,sans-serif}</style>
+</head>
+<body>
+<div id="teszt" class="teszt hide">TESZT: ez az átadó oldal próbája, az ügyfél még nem kapta meg.</div>
+<main class="wrap">
+  <header class="hero">
+    <div class="hrow"><span class="logo">NEXUS360 · Ingatlanprezi</span><span class="hmeta" id="hmeta"></span></div>
+    <h1 id="cim">Az anyagai betöltése…</h1>
+    <p id="alcim"></p>
+  </header>
+
+
+  <section class="card hide" id="sTar">
+    <h2 id="tarCim">Hogyan folytassuk?</h2>
+    <p class="lead" id="tarLead"></p>
+    <div class="opts" id="tarOpts"></div>
+    <button class="btn" id="tarGo" disabled>Választás elküldése</button>
+    <div class="note" id="tarNote"></div>
+  </section>
+  <section class="card hide" id="sSeta">
+    <h2>3D virtuális séta</h2>
+    <p class="lead">Ezt a linket másolja be a hirdetésébe. Ugyanez a séta jelenik meg a lakás weboldalán is.</p>
+    <div class="embed"><iframe id="ifr" title="3D virtuális séta" allow="xr-spatial-tracking; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    <div class="linkrow"><input id="setaLink" readonly aria-label="A 3D virtuális séta linkje"><button class="btn" data-copy="setaLink">Link másolása</button><a class="btn ghost" id="setaOpen" target="_blank" rel="noopener">Megnyitás új lapon</a></div>
+  </section>
+
+  <section class="card hide" id="sWeb">
+    <h2>A lakás weboldala</h2>
+    <p class="lead">Ezt a linket megoszthatja a közösségi oldalakon, vagy elküldheti az érdeklődőknek.</p>
+    <div class="linkrow"><input id="webLink" readonly aria-label="A weboldal linkje"><button class="btn" data-copy="webLink">Link másolása</button><a class="btn ghost" id="webOpen" target="_blank" rel="noopener">Megnyitás</a></div>
+  </section>
+
+  <section class="card hide" id="sFiles">
+    <h2>Letölthető anyagok</h2>
+    <p class="lead">Fotók, 360°-os képek, videó, alaprajz<span id="ertekTxt"></span>. Kattintson egy fájlra a letöltéshez.</p>
+    <div id="files"></div>
+    <div class="all"><a class="btn ghost" id="mappa" target="_blank" rel="noopener">Az összes fájl egy helyen (Google Drive)</a></div>
+  </section>
+
+  <section class="card hide" id="sHow">
+    <h2>Így teszi be a sétát a hirdetésébe</h2>
+    <ol class="steps">
+      <li>Fent a „Link másolása” gombbal másolja ki a séta linkjét.</li>
+      <li>Nyissa meg a hirdetését szerkesztésre. Az ingatlan.com-on és a legtöbb hirdetési oldalon van külön mező a virtuális séta vagy 3D túra linkjének.</li>
+      <li>Illessze be oda a linket, és mentse a hirdetést. Ha nincs ilyen mező, írja be a hirdetés szövegébe.</li>
+    </ol>
+    <p class="note">Ha elakad, írjon nekünk, és segítünk.</p>
+  </section>
+
+  <section class="card hide" id="sMinta">
+    <h2>Mintaként bemutathatjuk?</h2>
+    <label class="chk"><input type="checkbox" id="minta"><span>Hozzájárulok, hogy a 3D virtuális sétámat név és pontos cím nélkül mintaként bemutassák. Nem kötelező, és bármikor visszavonhatom, ha kiveszem a pipát.</span></label>
+    <div class="note" id="mintaNote"></div>
+  </section>
+
+  <section class="card err hide" id="sErr">
+    <h2 id="errCim">Ez a link nem érvényes</h2>
+    <p class="lead" id="errTxt">Ellenőrizze, hogy a teljes linket nyitotta-e meg a levélből. Ha így sem működik, írjon nekünk, és küldjük újra.</p>
+  </section>
+
+  <p class="foot">Kérdése van? <a href="tel:+36704320521">+36 70 432 0521</a> · <a href="mailto:nexus@nexus360.hu">nexus@nexus360.hu</a><br>Nexus Property Kft. · 2085 Pilisvörösvár, Ohmüllner Márton utca 4/A · Adószám: 23857683-2-13<br><a href="https://ingatlanprezi.nexus360.hu/aszf/">Szerződési feltételek</a> · <a href="https://ingatlanprezi.nexus360.hu/adatvedelem/">Adatkezelési tájékoztató</a></p>
+</main>
+<script>
+(function(){
+var API='https://nexus360hu.app.n8n.cloud/webhook/';
+var k=(new URLSearchParams(location.search).get('k')||'').replace(/[^A-Za-z0-9]/g,'');
+var $=function(i){return document.getElementById(i)};
+var show=function(i){$(i).classList.remove('hide')};
+var HO=['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
+function dts(s,f){var p=String(s).slice(0,10).split('-');if(p.length<3)return s;var d=+p[2],h=[2,3,6,8].indexOf(d%10)>=0||d==20||d==30,j=d==1||d==21,S={ig:'-ig',an:j?'-jén':h?'-án':'-én'}[f]||'';return p[0]+'. '+HO[+p[1]-1]+' '+d+S}
+function dt(s){var p=String(s).split('-');return p.length<3?s:p[0]+'. '+HO[+p[1]-1]+' '+(+p[2])+'.'}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function meret(n){if(!n)return'';if(n>1048576)return(n/1048576).toFixed(1).replace('.',',')+' MB';return Math.max(1,Math.round(n/1024))+' kB'}
+function tipus(f){var m=f.mime||'',n=(f.nev||'').toLowerCase();if(m.indexOf('image/')===0)return'KÉP';if(m.indexOf('video/')===0)return'VIDEÓ';if(m==='application/pdf'||/\.pdf$/.test(n))return'PDF';if(/zip/.test(m))return'ZIP';return'FÁJL'}
+function dl(f){return /^application\/vnd\.google-apps/.test(f.mime)?'https://drive.google.com/open?id='+f.id:'https://drive.google.com/uc?export=download&id='+f.id}
+function hiba(lejart){$('cim').textContent=lejart?'Ez az oldal már lezárult':'Ez a link nem érvényes';$('alcim').textContent='';if(lejart){$('errCim').textContent='A tárolási idő lejárt';$('errTxt').textContent='A 3D virtuális séta és az anyagok tárolása lezárult. Ha újra szüksége van rájuk, írjon nekünk vagy hívjon, és visszakapcsoljuk.'}show('sErr')}
+
+function tarolas(d){var T=d.tarolas||{};if(!T.nyitva||d.teszt)return;
+  var pre=(new URLSearchParams(location.search).get('tarolas')||'');
+  if(T.valasztas){$('tarCim').textContent='A választását rögzítettük';$('tarLead').textContent=T.valasztas==='eladva'?'A sétát lezártuk.':'A díjbekérőt a Számlázz.hu e-mailben küldte'+(T.dijbekero?' ('+T.dijbekero+')':'')+'. A befizetés után a tárolás folytatódik.';$('tarGo').classList.add('hide');show('sTar');return}
+  $('tarLead').textContent=d.szunetel?'A tárolási időszak lejárt, ezért a séta most szünetel. Válassza ki, hogyan folytassuk: a befizetés után visszakapcsoljuk.':'A tárolási időszak '+dts(d.lejarat,'an')+' lejár. Válassza ki, hogyan folytassuk. Folytatás esetén díjbekérőt küldünk a következő három hónapra.';
+  var O=[['eladva','Eladtam, lezárom','A sétát lezárjuk, tárolási díjat a továbbiakban nem kell fizetnie.'],['seta','Csak a sétát tartom meg','Havi 3 797 Ft, háromhavonta előre fizetve.']];
+  if(T.web)O.push(['web','A sétát és a weboldalt is megtartom','Havi 5 702 Ft, háromhavonta előre fizetve.']);
+  $('tarOpts').innerHTML=O.map(function(o){return'<label class="opt"><input type="radio" name="tar" value="'+o[0]+'"'+(pre===o[0]?' checked':'')+'><span><b>'+o[1]+'</b><small>'+o[2]+'</small></span></label>'}).join('');
+  var upd=function(){var v=(document.querySelector('input[name=tar]:checked')||{}).value;$('tarGo').disabled=!v;[].forEach.call(document.querySelectorAll('.opt'),function(l){l.classList.toggle('on',l.querySelector('input').checked)})};
+  $('tarOpts').addEventListener('change',upd);upd();show('sTar');
+  if(pre)setTimeout(function(){$('sTar').scrollIntoView({behavior:'smooth',block:'start'})},300);
+  $('tarGo').onclick=function(){var v=(document.querySelector('input[name=tar]:checked')||{}).value;if(!v)return;$('tarGo').disabled=true;$('tarNote').textContent='Küldés…';
+    fetch(API+'ip-tarolas',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({k:k,valasztas:v})}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){$('tarNote').textContent=j.uzenet||'Köszönjük, rögzítettük.';$('tarOpts').classList.add('hide');$('tarGo').classList.add('hide')}else{$('tarNote').textContent=(j&&j.hiba)||'Nem sikerült elküldeni, kérjük, próbálja újra.';$('tarGo').disabled=false}}).catch(function(){$('tarNote').textContent='Nem sikerült elküldeni, kérjük, próbálja újra.';$('tarGo').disabled=false})}}
+if(k.length<16){hiba(false);return}
+fetch(API+'ip-atadas?k='+encodeURIComponent(k),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  if(!d||!d.ok){hiba(d&&d.lejart);return}
+  if(d.teszt)show('teszt');
+  tarolas(d);
+  if(d.szunetel){$('cim').textContent='A 3D virtuális séta szünetel';$('alcim').textContent=d.cim||'';$('hmeta').textContent='';return}
+  $('cim').textContent='Elkészült a 3D virtuális sétája';
+  $('alcim').textContent=d.cim||'';
+  $('hmeta').textContent=d.lejarat?'Tárolás: '+dts(d.lejarat,'ig'):'';
+  if(d.seta){var u=d.seta;$('setaLink').value=u;$('setaOpen').href=u;var e=u.indexOf('?')>0?'&':'?';$('ifr').src=u+(/matterport/.test(u)?e+'play=1&qs=1':'');show('sSeta');show('sHow')}
+  if(d.web){$('webLink').value=d.web;$('webOpen').href=d.web;show('sWeb')}
+  if(d.ertek)$('ertekTxt').textContent=', piaci értékmegállapítás';
+  var F=d.fajlok||[];
+  if(F.length||d.mappaLink){
+    var g={},order=[];F.forEach(function(f){var c=f.csoport||'';if(!g[c]){g[c]=[];order.push(c)}g[c].push(f)});
+    var h='';order.forEach(function(c){var L=g[c];if(c)h+='<div class="grp">'+esc(c)+'</div>';
+      var img=L.filter(function(f){return(f.mime||'').indexOf('image/')===0}),oth=L.filter(function(f){return(f.mime||'').indexOf('image/')!==0});
+      if(img.length){h+='<div class="thumbs">'+img.map(function(f){return'<a class="th" href="'+dl(f)+'" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://drive.google.com/thumbnail?id='+encodeURIComponent(f.id)+'&sz=w480" onerror="this.style.visibility=\'hidden\'"><span>'+esc(f.nev)+'</span></a>'}).join('')+'</div>'}
+      if(oth.length){h+='<div class="files">'+oth.map(function(f){return'<div class="f"><span class="ic">'+tipus(f)+'</span><span class="t"><b>'+esc(f.nev)+'</b><small>'+meret(f.meret)+'</small></span><a class="btn" href="'+dl(f)+'" target="_blank" rel="noopener">Letöltés</a></div>'}).join('')+'</div>'}
+    });
+    $('files').innerHTML=h||'<p class="empty">A fájlok feltöltése folyamatban van.</p>';
+    if(d.mappaLink)$('mappa').href=d.mappaLink;else $('mappa').classList.add('hide');
+    show('sFiles');
+  }
+  $('minta').checked=!!d.minta;show('sMinta');
+}).catch(function(){hiba(false)});
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-copy]');if(!b)return;var i=$(b.getAttribute('data-copy'));var t=i.value;
+  var done=function(){var o=b.textContent;b.textContent='Kimásolva';b.classList.add('ok');setTimeout(function(){b.textContent=o;b.classList.remove('ok')},1600)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){i.select();document.execCommand('copy');done()})}else{i.select();document.execCommand('copy');done()}});
+$('minta').addEventListener('change',function(){var on=this.checked,n=$('mintaNote');n.textContent='Mentés…';
+  fetch(API+'ip-atadas-minta',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({k:k,minta:on})}).then(function(r){return r.json()}).then(function(d){n.textContent=d&&d.ok?(on?'Köszönjük, rögzítettük a hozzájárulását.':'Rendben, a hozzájárulását visszavontuk.'):'Nem sikerült menteni, kérjük, próbálja újra.'}).catch(function(){n.textContent='Nem sikerült menteni, kérjük, próbálja újra.'})});
+})();
+</script>
+</body>
+</html>

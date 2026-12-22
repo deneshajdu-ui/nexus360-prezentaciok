@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /ajanlat/
+Sitemap: https://ingatlanprezi.nexus360.hu/sitemap.xml

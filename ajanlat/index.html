@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ajánlat – lakás 3D virtuális séta · N360-L-0001 (tervezet)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+:root{--b:#2B00FF;--g:#E034BA;--ink:#0B0B12;--mut:#55586A;--line:#E2E4EC;--bg:#F4F5F8}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Roboto,"Helvetica Neue",Arial,sans-serif}
+h1,h2,h3,.mo,button{font-family:Montserrat,"Helvetica Neue",Arial,sans-serif}
+.draft{background:#FFD84D;color:#1b1b1b;font:600 13px Montserrat,sans-serif;text-align:center;padding:6px 12px}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 120px;display:flex;flex-direction:column;gap:18px}
+.hero{background:var(--b);color:#fff;border-radius:20px;padding:22px 24px 24px;display:flex;flex-direction:column;gap:18px}
+.hrow{display:flex;flex-wrap:wrap-reverse;gap:12px;align-items:center;justify-content:space-between}
+.logo{font:800 20px Montserrat,sans-serif;letter-spacing:.02em}.hmeta{font-size:13px;opacity:.88;text-align:right}
+.kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.82}
+.hero h1{margin:4px 0 0;font-size:28px;line-height:1.15;font-weight:800}
+.kpis{display:flex;flex-wrap:wrap;gap:10px}
+.kpi{flex:1 1 190px;background:#fff;color:var(--ink);border-radius:14px;padding:13px 15px}
+.kpi b{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.kpi .v{display:block;font:800 24px Montserrat,sans-serif;margin-top:3px}.kpi .s{display:block;font-size:13px;color:var(--mut)}
+.card{background:#fff;border-radius:18px;padding:20px 22px;border:1px solid var(--line)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+.sh h2{margin:0;font-size:19px;font-weight:800}.ss{font:800 17px Montserrat,sans-serif;white-space:nowrap}
+.it{padding:12px 0;border-top:1px solid var(--line)}.it:first-of-type{border-top:0}
+.ih{display:flex;justify-content:space-between;gap:12px}.nm{font-weight:700}.pr{font-weight:700;white-space:nowrap}
+.ds{font-size:14px;color:#34364A;margin-top:3px}.q{font-weight:500;color:var(--mut)}
+.free{margin-top:12px;background:#F1FBFA;border-radius:12px;padding:12px 14px}
+.free .fh{font-weight:700;color:var(--g);margin-bottom:6px}
+.free ul{margin:0;padding-left:18px;columns:2 240px;column-gap:24px;font-size:14px}.free li{margin:2px 0;break-inside:avoid}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1.5px solid var(--line);border-radius:12px;margin-top:10px;cursor:pointer}
+.opt input{width:22px;height:22px;margin-top:2px;accent-color:var(--b);flex:none}
+.opt .t{flex:1}.opt small{display:block;color:var(--mut);font-size:13.5px}.opt .p{font-weight:700;white-space:nowrap}
+.opt.on{border-color:var(--b);background:#F5F3FF}.opt.off{opacity:.45;cursor:not-allowed}
+.sub{margin:8px 0 0 34px;display:flex;gap:14px;flex-wrap:wrap;font-size:14px}.sub label{display:flex;gap:6px;align-items:center}
+.tot{display:grid;grid-template-columns:1fr auto;gap:4px 16px;font-size:15px}
+.tot .big{font:800 22px Montserrat,sans-serif}.tot .m{color:var(--mut)}
+.note{font-size:13.5px;color:var(--mut)}
+ol.steps{margin:8px 0 0;padding-left:20px}ol.steps li{margin:6px 0}
+details{border-top:1px solid var(--line);padding:10px 0}details:first-of-type{border-top:0}
+summary{font-weight:700;cursor:pointer;min-height:40px;display:flex;align-items:center}
+details p{margin:6px 0;font-size:14.5px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.06);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar .in{max-width:900px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar .sum{flex:1 1 160px;font-size:13px;color:var(--mut)}.bar .sum b{display:block;font:800 19px Montserrat,sans-serif;color:var(--ink)}
+.btn{min-height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--b);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--b);border:1.5px solid var(--b)}.btn.link{background:none;color:var(--mut);padding:0 8px;font-weight:600}
+.ov{position:fixed;inset:0;background:rgba(11,11,18,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.ov.show{display:flex}
+.md{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:22px 20px 24px}
+@media(min-width:640px){.ov{align-items:center}.md{border-radius:20px}}
+.md h3{margin:0 0 4px;font-size:21px}.md .x{float:right;background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:var(--mut)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.fg .f{grid-column:1/-1}
+@media(max-width:480px){.fg{grid-template-columns:1fr}}
+label.l{display:flex;flex-direction:column;gap:4px;font-size:13.5px;font-weight:600;color:#34364A}
+input[type=text],input[type=email],input[type=tel],textarea,select{font:16px Roboto,sans-serif;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;width:100%}
+textarea{min-height:100px}
+.sw{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:600}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-top:10px}.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--b);flex:none}
+.chk a{color:var(--b)}
+.err{color:#B3261E;font-size:13.5px;margin-top:8px;min-height:1em}
+.ok{text-align:center;padding:10px 4px}.ok .ic{font-size:42px;color:var(--g)}
+.hid{display:none}
+</style>
+<style id="n360-betuk">body,input,textarea,select,p,li,td,label,small{font-family:'Roboto',Helvetica,Arial,sans-serif}h1,h2,h3,h4,h5,h6,.logo,.btn,button,.kick,.kpi b,.kpi .v,.sh,.nm,.pr,.tot .big,.top a{font-family:'Montserrat',Helvetica,Arial,sans-serif}</style>
+</head>
+<body>
+<main class="wrap">
+
+<header class="hero">
+  <div class="hrow">
+    <div class="hmeta" style="text-align:left">Ajánlat száma: <b id="hSzam">–</b><br>Érvényes: <span id="hErv">–</span></div>
+    <div class="logo">NEXUS360</div>
+  </div>
+  <div>
+    <div class="kick">Árajánlat · lakás 3D virtuális séta</div>
+    <h1><span id="hNev">–</span> részére<br><span style="font-weight:700;font-size:20px" id="hHely">–</span></h1>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b>Fizetendő</b><span class="v" id="kBr">–</span><span class="s" id="kNe">–</span></div>
+    <div class="kpi"><b>Elkészül</b><span class="v">3 nap</span><span class="s">a szkenneléstől számítva</span></div>
+    <div class="kpi"><b>Tárolás</b><span class="v">6 hónap</span><span class="s">díjmentes, utána havi 3 797 Ft</span></div>
+  </div>
+</header>
+
+<section class="card">
+  <div class="sh"><h2>A 3D virtuális séta</h2><span class="ss" id="sAlap">–</span></div>
+  <div class="it"><div class="ih"><div class="nm">Szkennelés <span class="q" id="qM2"></span></div><div class="pr" id="pSzk">–</div></div>
+    <div class="ds">A lakás teljes bejárása Matterport kamerával, a hirdetési fotókhoz is megfelelő nézőpontokból.</div></div>
+  <div class="it"><div class="ih"><div class="nm">Kiszállás <span class="q" id="qHely"></span></div><div class="pr" id="pKisz">0 Ft</div></div></div>
+  <div class="free"><div class="fh">✓ Az árban benne van</div>
+    <ul><li>20 hirdetési fotó a sétából</li><li>3 db 360°-os kép</li><li>a Matterport által generált rövid videó</li><li>sematikus alaprajz letölthető formában</li><li>alaprajz- és makettnézet a sétában</li><li>helyiséglista magyarul</li><li>beágyazókód az ingatlan.com-hirdetéshez</li><li>QR-kód, VR-nézet, mérés</li><li>kérésre bútorok nélküli nézet</li><li>6 hónap díjmentes tárolás</li></ul></div>
+</section>
+
+<section class="card">
+  <div class="sh"><h2>Kiegészítők</h2><span class="ss" id="sKieg">0 Ft</span></div>
+  <p class="note" style="margin:0">Bármelyiket bepipálhatja. Az ár azonnal frissül.</p>
+  <div id="opts"></div>
+</section>
+
+<section class="card">
+  <div class="sh"><h2>Összesen</h2></div>
+  <div class="tot">
+    <span>Nettó</span><span id="tNe">–</span>
+    <span class="m">Áfa (27%)</span><span class="m" id="tAfa">–</span>
+    <span class="big">Bruttó fizetendő</span><span class="big" id="tBr">–</span>
+  </div>
+  <p class="note" id="tKeret" style="margin:10px 0 0"></p>
+  <p class="note" style="margin:6px 0 0">A séta és a kiegészítők díját a szkennelés után, az átadás előtt kell kifizetni díjbekérő alapján, átutalással. A hirdetéskezelést a kampány indulása előtt.</p>
+</section>
+
+<section class="card">
+  <div class="sh"><h2>Így haladunk</h2></div>
+  <ol class="steps">
+    <li>Megrendeli az oldal alján lévő gombbal.</li>
+    <li>Egy munkanapon belül felhívjuk, és egyeztetjük a szkennelés időpontját.</li>
+    <li>Az időpont után e-mailben megkapja a felkészítési útmutatót.</li>
+    <li>A szkennelés kb. 1 óra. A kész séta 3 napon belül elkészül.</li>
+    <li>Díjbekérőt küldünk. A befizetés után egy linken megkap mindent: a sétát, a fotókat, a videót és a beágyazókódot.</li>
+  </ol>
+</section>
+
+<section class="card">
+  <div class="sh"><h2>Feltételek</h2></div>
+  <details open><summary>Mit kérünk a szkennelés napjára?</summary><p>Rendezett, kivilágított lakást. A személyes tárgyakat, fotókat és iratokat kérjük elpakolni, mert ezek a sétában is látszanának.</p></details>
+  <details><summary>Mi történik 6 hónap után?</summary><p>A 6. hónap vége előtt 30 nappal e-mailben megkérdezzük, kéri-e a folytatást. Egy gombbal választhat: lezárja, csak a sétát tartja meg, vagy a sétát és a weboldalt is. A weboldal csak a sétával együtt maradhat. A séta tárolása havi 3 797 Ft, a weboldallal együtt havi 5 702 Ft, háromhavonta előre fizetve. Ha nem válaszol, vagy a díj nem érkezik meg, a séta és a weboldal szünetel, és befizetéskor visszakapcsoljuk.</p></details>
+  <details><summary>Mit nem vállalunk?</summary><p>Az ingatlan eladását, az érdeklődők számát, az eladási időt vagy az elérhető árat nem garantáljuk. Ingatlanközvetítést ebben a megbízásban nem végzünk.</p></details>
+  <details><summary>Elállási jog</summary><p>Fogyasztóként 14 napon belül indoklás nélkül elállhat. Ha kéri, hogy ezen belül kezdjük el a munkát, és a szolgáltatás teljesül, az elállási jog megszűnik. Ezt a megrendelésnél külön jelölheti.</p></details>
+  <p class="note" style="margin:10px 0 0">A teljes szöveg: <a href="/aszf/" target="_blank" rel="noopener" style="color:var(--b)">Általános szerződési feltételek</a> · <a href="/adatvedelem/" target="_blank" rel="noopener" style="color:var(--b)">Adatkezelési tájékoztató</a></p>
+</section>
+
+<p class="note" style="text-align:center">Nexus Property Kft. · 2085 Pilisvörösvár, Ohmüllner Márton utca 4/A<br>Cégjegyzékszám: 13-09-186317 · Adószám: 23857683-2-13<br>nexus@nexus360.hu · +36 70 432 0521</p>
+</main>
+
+<div class="bar"><div class="in">
+  <div class="sum">Bruttó fizetendő<b id="bBr">–</b></div>
+  <button class="btn link" type="button" data-open="mNem">Most nem aktuális</button>
+  <button class="btn ghost" type="button" data-open="mMod">Módosítást kérek</button>
+  <button class="btn" type="button" data-open="mRend">Megrendelem</button>
+</div></div>
+
+<!-- Megrendelés -->
+<div class="ov" id="mRend" role="dialog" aria-modal="true" aria-labelledby="hR"><div class="md">
+  <button class="x" type="button" data-close aria-label="Bezárás">×</button>
+  <div id="rForm">
+    <h3 id="hR">Megrendelés</h3>
+    <p class="note" style="margin:0">Fizetendő: <b id="rBr">–</b> (bruttó). A díjbekérőt a szkennelés után küldjük.</p>
+    <div class="fg">
+      <label class="l f">Név<input type="text" id="fNev" autocomplete="name" value=""></label>
+      <label class="l">Irányítószám<input type="text" id="fIrsz" inputmode="numeric" autocomplete="postal-code"></label>
+      <label class="l">Település<input type="text" id="fTel" autocomplete="address-level2"></label>
+      <label class="l f">Utca, házszám, emelet, ajtó<input type="text" id="fCim" autocomplete="street-address"></label>
+      <label class="l">Telefon<input type="tel" id="fFon" autocomplete="tel"></label>
+      <label class="l">E-mail<input type="email" id="fMail" autocomplete="email" value=""></label>
+    </div>
+    <div class="fg hid" id="webBlk">
+      <label class="l f">E-mail-cím, ahová a weboldal érdeklődői érkeznek<input type="email" id="fWebMail" autocomplete="email"></label>
+      <p class="note f" style="margin:0">Ezt a címet nem tesszük ki az oldalra, a vevők egy űrlapon írnak, és az üzenetük ide érkezik. Az oldal címe ilyen lesz: <b>ingatlanprezi.nexus360.hu/budapest-xi-k7f3</b> (település, kerület és egy rövid azonosító, házszám nélkül).</p>
+    </div>
+    <div class="fg hid" id="keretBlk">
+      <label class="l f">Hirdetési keret, nettó összeg (Ft)<input type="number" id="fKeret" min="1" step="5000" value="45000" inputmode="numeric"></label>
+      <p class="note f" id="keretNote" style="margin:0"></p>
+    </div>
+    <label class="sw"><input type="checkbox" id="fCeg"> Cégként rendelem</label>
+    <div class="fg hid" id="cegBlk">
+      <label class="l f">Cégnév<input type="text" id="fCegnev" autocomplete="organization"></label>
+      <label class="l f">Adószám<input type="text" id="fAdo"></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="c1"><span>Elolvastam és elfogadom az <a href="/aszf/" target="_blank" rel="noopener">Általános szerződési feltételeket</a>.</span></label>
+    <label class="chk"><input type="checkbox" id="c2"><span>Megismertem az <a href="/adatvedelem/" target="_blank" rel="noopener">Adatkezelési tájékoztatót</a>.</span></label>
+    <label class="chk"><input type="checkbox" id="c3"><span>Kérem, hogy a munkát a 14 napos elállási határidőn belül kezdjék el. Tudomásul veszem, hogy a szolgáltatás teljesítése után elállási jogomat elveszítem.</span></label>
+    <div class="err" id="rErr" aria-live="polite"></div>
+    <button class="btn" type="button" id="rGo" style="width:100%;margin-top:6px">Megrendelés fizetési kötelezettséggel</button>
+  </div>
+  <div class="ok hid" id="rOk"><div class="ic">✓</div><h3>Köszönjük a megrendelést!</h3><p>Egy munkanapon belül felhívjuk az időpont egyeztetése miatt, és e-mailben visszaigazoljuk a megrendelést.</p></div>
+</div></div>
+
+<!-- Módosítás -->
+<div class="ov" id="mMod" role="dialog" aria-modal="true" aria-labelledby="hM"><div class="md">
+  <button class="x" type="button" data-close aria-label="Bezárás">×</button>
+  <div id="mForm"><h3 id="hM">Módosítást kérek</h3>
+    <label class="l" style="margin-top:12px">Mit változtatna?<textarea id="fMod"></textarea></label>
+    <button class="btn" type="button" id="mGo" style="width:100%;margin-top:12px">Küldés</button></div>
+  <div class="ok hid" id="mOk"><div class="ic">✓</div><h3>Megkaptuk</h3><p>Hamarosan jelentkezünk a módosított ajánlattal.</p></div>
+</div></div>
+
+<!-- Most nem -->
+<div class="ov" id="mNem" role="dialog" aria-modal="true" aria-labelledby="hN"><div class="md">
+  <button class="x" type="button" data-close aria-label="Bezárás">×</button>
+  <div id="nForm"><h3 id="hN">Most nem aktuális</h3>
+    <p class="note">Nagyjából mikor lehet újra aktuális?</p>
+    <label class="chk"><input type="radio" name="mikor" value="3h" checked><span>kb. 3 hónap múlva</span></label>
+    <label class="chk"><input type="radio" name="mikor" value="6h"><span>kb. fél év múlva</span></label>
+    <label class="chk"><input type="radio" name="mikor" value="12h"><span>kb. egy év múlva</span></label>
+    <label class="chk"><input type="radio" name="mikor" value="nemtudom"><span>még nem tudom</span></label>
+    <label class="chk"><input type="radio" name="mikor" value="soha"><span>egyáltalán nem aktuális, nem kérjük</span></label>
+    <button class="btn" type="button" id="nGo" style="width:100%;margin-top:14px">Küldés</button></div>
+  <div class="ok hid" id="nOk"><div class="ic">✓</div><h3>Köszönjük a visszajelzést</h3><p>Az ajánlat ezen a linken továbbra is elérhető.</p></div>
+</div></div>
+
+<script>
+const AFA=1.27; let SZK=0, KISZ=0, KEDV=0;
+const ADD=[
+ {id:'web',nev:'Saját weboldal az ingatlannak',leir:'Egyoldalas weboldal a sétával, a fotókkal és a fő adatokkal. Mellé rövid, mozgó videó a fotókból, mesterséges intelligenciával készítve, amit rögtön posztolhat. Az érdeklődők az Ön e-mail-címére írnak.',ar:29000},
+ {id:'nyelv',nev:'Idegen nyelvű weboldal',leir:'A weboldal szövege és a helyiséglista angolul vagy németül, nyelvváltóval.',ar:12000,kell:'web',nyelvek:['angol','német']},
+ {id:'ertek',nev:'Piaci értékmegállapítás',leir:'Piaci összehasonlító módszerrel, alkukorrekcióval, környékleírással. 3 hónapig irányadó. Csak a 3D virtuális sétával együtt kérhető.',ar:25000},
+ {id:'hird',nev:'Ingatlanprezi hirdetéskezelés (Facebook, Instagram)',leir:'30 napos kampány az ingatlan weboldalára: 4 hirdetés, 2 szövegváltozat, félidős frissítés, záró jelentés.',ar:49000,kell:'web',keret:45000}
+];
+const $=id=>document.getElementById(id);
+const ft=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Ft';
+$('opts').innerHTML=ADD.map(a=>'<label class="opt" id="o-'+a.id+'"><input type="checkbox" id="c-'+a.id+'"><span class="t"><b>'+a.nev+'</b><small>'+a.leir+(a.id==='hird'?' A hirdetési keretet Ön határozza meg a megrendelésnél.':'')+'</small>'+
+ (a.nyelvek?'<span class="sub" id="s-'+a.id+'">'+a.nyelvek.map(n=>'<label><input type="checkbox" data-ny="'+n+'"> '+n+'</label>').join('')+'</span>':'')+
+ '</span><span class="p">'+ft(a.ar*AFA)+(a.nyelvek?'<br><small>nyelvenként</small>':'')+'</span></label>').join('');
+function calc(){
+  let kieg=0,keret=0;
+  for(const a of ADD){const c=$('c-'+a.id),o=$('o-'+a.id);if(a.kell&&c.checked&&!$('c-'+a.kell).checked)c.checked=false;c.disabled=false;o.classList.remove('off');o.classList.toggle('on',c.checked);
+    if(a.nyelvek){const bx=[...document.querySelectorAll('#s-'+a.id+' input')];if(!c.checked)bx.forEach(b=>b.checked=false);else if(!bx.some(b=>b.checked))bx[0].checked=true;bx.forEach(b=>b.disabled=!c.checked);
+      if(c.checked)kieg+=a.ar*bx.filter(b=>b.checked).length;}
+    else if(c.checked){kieg+=a.ar;}}
+  const ne=SZK+KISZ+kieg+keret-KEDV;
+  $('pSzk').textContent=ft(SZK*AFA);$('pKisz').textContent=ft(KISZ*AFA);$('sAlap').textContent=ft((SZK+KISZ)*AFA);$('sKieg').textContent=ft((kieg+keret)*AFA);
+  $('tNe').textContent=ft(ne);$('tAfa').textContent=ft(ne*(AFA-1));
+  for(const id of['tBr','kBr','bBr','rBr'])$(id).textContent=ft(ne*AFA);
+  $('kNe').textContent='nettó '+ft(ne)+' + áfa';
+  $('tKeret').textContent=$('c-hird').checked?'A hirdetési keret összegét a megrendelésnél adja meg. Ez külön tételként kerül a díjbekérőre, nettó összegét teljes egészében hirdetésre költjük.':'';ipKeretInfo();
+}
+document.addEventListener('change',e=>{if(!e.target.closest('#opts'))return;const id=(e.target.id||'').replace('c-','');const a=ADD.find(x=>x.id===id);if(a&&a.kell&&e.target.checked)$('c-'+a.kell).checked=true;if(e.target.checked===false&&a)for(const x of ADD)if(x.kell===id)$('c-'+x.id).checked=false;calc();});
+calc();
+const ipTok=new URLSearchParams(location.search).get('t')||'';
+const ipNolog=new URLSearchParams(location.search).get('nolog')==='1';
+const HO=['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
+function ipHiba(msg){document.querySelector('main').innerHTML='<section class="card" style="margin-top:40px;text-align:center"><h2>'+msg+'</h2><p class="note">Ha kérdése van, írjon nekünk e-mailben vagy hívjon a +36 70 432 0521-es számon.</p></section>';document.querySelector('.bar').style.display='none';}
+(async()=>{
+ if(!ipTok){ipHiba('Ez a link hiányos. Kérjük, nyissa meg az ajánlatot az e-mailben kapott gombbal.');return}
+ let d;try{const r=await fetch('https://nexus360hu.app.n8n.cloud/webhook/ip-ajanlat?t='+encodeURIComponent(ipTok)+(ipNolog?'&nolog=1':''));d=await r.json();}catch(e){ipHiba('Az ajánlatot most nem sikerült betölteni. Kérjük, próbálja újra pár perc múlva.');return}
+ if(!d||!d.ok){ipHiba('Ezt az ajánlatot nem találjuk.');return}
+ SZK=d.szkNetto;KISZ=d.kiszNetto;KEDV=+d.kedv||0;if(KEDV){const _r=document.createElement('p');_r.className='note';_r.style.margin='10px 0 0';_r.textContent='Ajánlói kedvezmény: −'+ft(KEDV*AFA)+' (az első sétára, a végösszegből már levonva).';$('tNe').closest('.card').appendChild(_r);}
+ const ev=String(d.ervenyes||'').split('-');
+ $('hSzam').textContent=d.szam;$('hErv').textContent=ev.length===3?ev[0]+'. '+HO[+ev[1]-1]+' '+(+ev[2])+'-ig':'–';
+ const ter=(d.terasz?' + '+d.terasz+' m² terasz':'')+(d.garazs?' + '+d.garazs+' m² garázs':'');
+ $('hNev').textContent=d.nev;$('hHely').textContent=(d.ingatlan==='haz'?'Családi ház, ':'')+(d.telepules||'')+' · '+d.m2+' m²'+ter;
+ $('qM2').textContent='· '+d.m2+' m²'+ter+(d.terasz?' (a terasz fél áron)':'');$('qHely').textContent='· '+(d.telepules||'')+(d.km?' ('+(d.km*2)+' km oda-vissza)':'');
+ $('fNev').value=d.nev||'';$('fMail').value=d.email||'';if(d.tel)$('fFon').value=d.tel;
+ for(const id of (d.kieg||[])){const c=$('c-'+id);if(c)c.checked=true;}
+ calc();
+ if(d.nyelvek&&d.nyelvek.length){document.querySelectorAll('#s-nyelv input').forEach(b=>b.checked=d.nyelvek.includes(b.dataset.ny));calc();}
+ if(d.lejart){const n=document.createElement('section');n.className='card';n.innerHTML='<p style="margin:0"><b>Ez az ajánlat lejárt.</b> Ha még aktuális, kérjen frissítést a „Módosítást kérek” gombbal, vagy hívjon minket.</p>';document.querySelector('main').insertBefore(n,document.querySelector('main').children[1]);}
+})();
+
+function ipKeretInfo(){const k=Math.max(0,Math.round(+$('fKeret').value||0));$('keretNote').textContent='Javasolt összeg: 45 000 Ft (kb. 1 500 Ft naponta), de bármekkora összeget megadhat. A megadott nettó összeget teljes egészében hirdetésre költjük; a díjbekérőn 27% áfával szerepel: '+ft(k*AFA)+'. A fel nem használt részt visszafizetjük.';}
+$('fKeret').addEventListener('input',ipKeretInfo);
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{if(b.dataset.open==='mRend'){$('keretBlk').classList.toggle('hid',!$('c-hird').checked);ipKeretInfo();const w=$('c-web').checked;$('webBlk').classList.toggle('hid',!w);if(w&&!$('fWebMail').value)$('fWebMail').value=$('fMail').value;}$(b.dataset.open).classList.add('show');});
+document.querySelectorAll('.ov').forEach(o=>{o.addEventListener('click',e=>{if(e.target===o||e.target.hasAttribute('data-close'))o.classList.remove('show');});});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.ov.show').forEach(o=>o.classList.remove('show'));});
+
+async function ipKuld(tipus,adatok){const r=await fetch('https://nexus360hu.app.n8n.cloud/webhook/ip-valasz',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({t:ipTok,szam:$('hSzam').textContent,tipus,osszeg:$('tBr').textContent,adatok:Object.assign({},adatok,KEDV?{ajanlo_kedv:KEDV}:{})})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error('x');}
+$('fCeg').onchange=()=>$('cegBlk').classList.toggle('hid',!$('fCeg').checked);
+$('rGo').onclick=async()=>{
+  const need=['fNev','fIrsz','fTel','fCim','fFon','fMail'].concat($('fCeg').checked?['fCegnev','fAdo']:[]).concat($('c-web').checked?['fWebMail']:[]);
+  const miss=need.filter(id=>!$(id).value.trim());
+  if($('c-hird').checked&&!(+$('fKeret').value>0)){$('rErr').textContent='Kérjük, adja meg a hirdetési keret összegét.';$('fKeret').focus();return;}
+  if(miss.length){$('rErr').textContent='Kérjük, töltse ki az összes mezőt.';$(miss[0]).focus();return;}
+  if(!/^\S+@\S+\.\S+$/.test($('fMail').value)){$('rErr').textContent='Az e-mail-cím nem tűnik helyesnek.';$('fMail').focus();return;}
+  if(!$('c1').checked||!$('c2').checked||!$('c3').checked){$('rErr').textContent='A megrendeléshez mindhárom jelölőnégyzet szükséges.';return;}
+  $('rErr').textContent='Küldés…';$('rGo').disabled=true;
+  const kieg=ADD.filter(x=>$('c-'+x.id).checked).map(x=>x.id);const nyelvek=[...document.querySelectorAll('#s-nyelv input:checked')].map(b=>b.dataset.ny);
+  try{await ipKuld('rendel',{keret:$('c-hird').checked?Math.max(0,Math.round(+$('fKeret').value||0)):0,nev:$('fNev').value.trim(),irsz:$('fIrsz').value.trim(),telepules:$('fTel').value.trim(),cim:$('fCim').value.trim(),tel:$('fFon').value.trim(),email:$('fMail').value.trim(),
+    ceg:$('fCeg').checked,cegnev:$('fCegnev').value.trim(),adoszam:$('fAdo').value.trim(),webmail:$('c-web').checked?$('fWebMail').value.trim():'',kieg,nyelvek,aszf:true,adatkezeles:true,korai_kezdes:true});
+    $('rErr').textContent='';$('rForm').classList.add('hid');$('rOk').classList.remove('hid');}
+  catch(e){$('rErr').textContent='Nem sikerült elküldeni. Kérjük, próbálja újra, vagy hívjon a +36 70 432 0521-es számon.';}
+  $('rGo').disabled=false;
+};
+$('mGo').onclick=async()=>{if(!$('fMod').value.trim()){$('fMod').focus();return;}$('mGo').disabled=true;try{await ipKuld('modosit',{szoveg:$('fMod').value.trim(),email:$('fMail').value.trim()});$('mForm').classList.add('hid');$('mOk').classList.remove('hid');}catch(e){alert0('mGo');}$('mGo').disabled=false;};
+$('nGo').onclick=async()=>{const m=(document.querySelector('input[name=mikor]:checked')||{}).value||'';$('nGo').disabled=true;try{await ipKuld('nem',{mikor:m,email:$('fMail').value.trim()});$('nForm').classList.add('hid');$('nOk').classList.remove('hid');}catch(e){alert0('nGo');}$('nGo').disabled=false;};
+function alert0(id){const b=$(id);b.textContent='Nem sikerült, próbálja újra';setTimeout(()=>b.textContent='Küldés',3000);}
+</script>
+</body>
+</html>
