@@ -67,6 +67,11 @@ ol.steps{margin:0;padding-left:20px}ol.steps li{margin:6px 0}
 .bdg{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font:600 11px Montserrat,sans-serif;vertical-align:1px}
 .bdg.ok{background:#E3F6EA;color:#17693a}.bdg.var{background:#FFF3C4;color:#6b5200}.bdg.ki{background:#EEF0F5;color:#55586A}.bdg.le{background:#FDE7E7;color:#9b1c1c}
 .szr .btn{height:38px;padding:0 14px;font-size:13px;flex:none}
+.szr .pip{flex:none;width:24px;height:24px;accent-color:var(--b);cursor:pointer}
+.szr.sel{background:#F4F2FF;margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:10px}
+.kos{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:14px;padding:12px 14px;border-radius:12px;background:#F4F2FF}
+.kos span{font:700 15px Montserrat,sans-serif}.kos span small{display:block;font:400 12.5px Roboto,sans-serif;color:var(--mut)}
+.kt{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.kt:first-child{border-top:0}.kt b{white-space:nowrap}
 .mod{position:fixed;inset:0;background:rgba(11,11,18,.55);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:12px}
 .mod .box{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:20px 20px 18px;max-height:92vh;overflow:auto}
 .mod h3{margin:0 0 6px;font-size:18px}.mod .pr{font:800 18px Montserrat,sans-serif;margin:10px 0 2px}.mod .pr small{display:block;font:400 12.5px Roboto,sans-serif;color:var(--mut)}
@@ -90,8 +95,9 @@ ol.steps{margin:0;padding-left:20px}ol.steps li{margin:6px 0}
 
   <section class="card hide" id="sSzolg">
     <h2>Szolgáltatásai</h2>
-    <p class="lead">Itt látja, mi fut és meddig. Ami még nincs meg, vagy lejárt, azt innen rendelheti meg, az aktuális áron.</p>
+    <p class="lead">Itt látja, mi fut és meddig. Ami még nincs meg, vagy lejárt, azt jelölje be, és egy rendelésben, egy díjbekérővel rendelheti meg, az aktuális áron.</p>
     <div class="sz" id="szLista"></div>
+    <div class="kos hide" id="kos"><span id="kosOssz"></span><button class="btn" id="kosGo">Tovább a rendeléshez</button></div>
     <div class="note" id="szNote"></div>
   </section>
 
@@ -216,25 +222,44 @@ var LEIR={web:'Egyoldalas weboldal a sétával, a fotókkal és egy rövid vide�
 var BDG={aktiv:['ok','Aktív'],megvan:['ok','Elkészült'],nincs:['ki','Nincs megrendelve'],fizetesre_var:['var','Befizetésre vár'],lejart:['le','Lejárt'],lezart:['ki','Lezárva'],szunetel:['var','Szünetel']};
 var AFA=.27,MT=null;
 function fts(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Ft'}
-function szolg(L){var h=L.map(function(x,i){var b=BDG[x.allapot]||['ki',''];var ar=x.gomb==='rendel'&&x.ar?'<small>'+fts(x.ar)+' + áfa'+(x.tetel==='hird'?' + hirdetési keret':'')+'</small>':'';
-  var btn=x.gomb==='rendel'?'<button class="btn" data-sz="'+i+'">'+(x.tetel==='ujrainditas'?'Újraindítás':'Megrendelem')+'</button>':x.gomb==='hosszabbit'?'<button class="btn ghost" data-hossz="1">Meghosszabbítás</button>':'';
-  return '<div class="szr"><span class="t"><b>'+esc(x.nev)+'<span class="bdg '+b[0]+'">'+b[1]+'</span></b>'+(x.megj?'<small>'+esc(String(x.megj).replace(/(\d{4}-\d{2}-\d{2})-ig/,function(m,d){return dts(d,'ig')}))+'</small>':'')+ar+'</span>'+btn+'</div>'}).join('');
-  $('szLista').innerHTML=h;show('sSzolg');
-  $('szLista').onclick=function(ev){var t=ev.target.closest('button');if(!t)return;if(t.getAttribute('data-hossz')){var s=$('sTar');if(!s.classList.contains('hide'))s.scrollIntoView({behavior:'smooth'});else $('szNote').textContent='A hosszabbítást a lejárat előtti 30 napban, itt az oldalon választhatja ki.';return}
-    var x=L[+t.getAttribute('data-sz')];if(x)nyit(x)}}
-function arTxt(){var x=MT;if(!x)return;var n=x.ar;if(x.tetel==='hird'){var k=Math.round(+String($('mKeret').value).replace(/\s/g,'')||0);n+=k}if(x.tetel==='ujrainditas'&&$('mWeb')&&$('mWeb').checked)n+=x.arWeb;
-  $('mAr').innerHTML=fts(n)+' + áfa<small>bruttó '+fts(n*(1+AFA))+(x.tetel==='hird'?', a hirdetési kerettel együtt':'')+'</small>'}
-function nyit(x){MT=x;$('mCim').textContent=x.tetel==='ujrainditas'?'A 3D séta újraindítása, 3 hónap':x.nev;$('mLeir').textContent=LEIR[x.tetel]||'';var o='';
-  if(x.tetel==='hird')o='<label style="display:block;margin-top:12px;font-size:13.5px">Hirdetési keret (nettó, legalább '+fts(x.keretMin)+')<input class="num" id="mKeret" inputmode="numeric" value="'+x.keretMin+'"></label>';
-  if(x.tetel==='ujrainditas'&&x.arWeb)o='<label class="chk"><input type="checkbox" id="mWeb" checked><span>A weboldalt is visszakapcsolom (+'+fts(x.arWeb)+' + áfa a 3 hónapra)</span></label>';
+var SL=[],SEL={};
+function rendelheto(L){var web=L.filter(function(x){return x.id==='web'})[0],webR=web&&web.gomb==='rendel',webF=web&&web.allapot==='fizetesre_var',sAkt=L.some(function(x){return x.id==='seta'&&x.allapot==='aktiv'});
+  L.forEach(function(x){if((webR||webF)&&sAkt&&!x.gomb&&(x.id==='hird'||/^nyelv-/.test(x.id))&&(x.allapot==='nincs'||x.allapot==='lejart')){x.gomb='rendel';x.tetel=x.id==='hird'?'hird':'nyelv';if(webR){x.kellWeb=true;if(x.megj==='A weboldal mellé rendelhető.')x.megj='A weboldallal együtt rendelhető.'}else if(x.megj==='A weboldal mellé rendelhető.')delete x.megj}});return L}
+function szolg(L){SL=rendelheto(L);SEL={};var h=L.map(function(x,i){var b=BDG[x.allapot]||['ki',''];var ar=x.gomb==='rendel'&&x.ar?'<small>'+fts(x.ar)+' + áfa'+(x.tetel==='hird'?' + hirdetési keret':'')+'</small>':'';
+  var btn=x.gomb==='rendel'?(x.tetel==='ujrainditas'?'<button class="btn" data-sz="'+i+'">Újraindítás</button>':'<input type="checkbox" class="pip" data-pip="'+i+'" aria-label="'+esc(x.nev)+' kiválasztása">'):x.gomb==='hosszabbit'?'<button class="btn ghost" data-hossz="1">Meghosszabbítás</button>':'';
+  return '<div class="szr" id="szr'+i+'"><span class="t"><b>'+esc(x.nev)+'<span class="bdg '+b[0]+'">'+b[1]+'</span></b>'+(x.megj?'<small>'+esc(String(x.megj).replace(/(\d{4}-\d{2}-\d{2})-ig/,function(m,d){return dts(d,'ig')}))+'</small>':'')+ar+'</span>'+btn+'</div>'}).join('');
+  $('szLista').innerHTML=h;show('sSzolg');kosar();
+  $('szLista').onclick=function(ev){var p=ev.target.closest('input.pip');if(p){valt(+p.getAttribute('data-pip'),p.checked);return}
+    var r=ev.target.closest('.szr');if(r&&!ev.target.closest('button')){var q=r.querySelector('input.pip');if(q){q.checked=!q.checked;valt(+q.getAttribute('data-pip'),q.checked);return}}
+    var t=ev.target.closest('button');if(!t)return;if(t.getAttribute('data-hossz')){var s=$('sTar');if(!s.classList.contains('hide'))s.scrollIntoView({behavior:'smooth'});else $('szNote').textContent='A hosszabbítást a lejárat előtti 30 napban, itt az oldalon választhatja ki.';return}
+    var x=L[+t.getAttribute('data-sz')];if(x)nyit([x])}}
+function valt(i,on){var x=SL[i];if(!x)return;if(on)SEL[i]=1;else delete SEL[i];
+  var wi=-1;SL.forEach(function(y,j){if(y.id==='web'&&y.gomb==='rendel')wi=j});
+  if(on&&x.kellWeb&&wi>=0)SEL[wi]=1;
+  if(!on&&x.id==='web')SL.forEach(function(y,j){if(y.kellWeb)delete SEL[j]});
+  SL.forEach(function(y,j){var q=document.querySelector('[data-pip="'+j+'"]');if(q)q.checked=!!SEL[j];var r=$('szr'+j);if(r)r.classList.toggle('sel',!!SEL[j])});kosar()}
+function valasztott(){return Object.keys(SEL).map(function(j){return SL[+j]}).filter(Boolean)}
+function kosar(){var V=valasztott();if(!V.length){$('kos').classList.add('hide');return}var n=0;V.forEach(function(x){n+=x.ar||0});
+  $('kosOssz').innerHTML=fts(n)+' + áfa<small>'+V.length+' tétel'+(V.some(function(x){return x.tetel==='hird'})?', a hirdetési keret nélkül':'')+'</small>';show('kos')}
+$('kosGo').onclick=function(){var V=valasztott();if(V.length)nyit(V)};
+function arTxt(){var V=MT;if(!V)return;var n=0;V.forEach(function(x){n+=x.ar||0;if(x.tetel==='hird')n+=Math.round(+String($('mKeret').value).replace(/\s/g,'')||0);if(x.tetel==='ujrainditas'&&$('mWeb')&&$('mWeb').checked)n+=x.arWeb});
+  $('mAr').innerHTML='Összesen '+fts(n)+' + áfa<small>bruttó '+fts(n*(1+AFA))+(V.some(function(x){return x.tetel==='hird'})?', a hirdetési kerettel együtt':'')+'. Egy díjbekérőt küldünk róla.</small>'}
+function nyit(V){MT=V;var egy=V.length===1?V[0]:null;
+  $('mCim').textContent=egy?(egy.tetel==='ujrainditas'?'A 3D séta újraindítása, 3 hónap':egy.nev):'Rendelése';
+  $('mLeir').textContent=egy?(LEIR[egy.tetel]||''):'';
+  var o=egy?'':'<div style="margin-top:6px">'+V.map(function(x){return '<div class="kt"><span>'+esc(x.nev)+'</span><b>'+fts(x.ar||0)+'</b></div>'}).join('')+'</div>';
+  V.forEach(function(x){if(x.tetel==='hird')o+='<label style="display:block;margin-top:12px;font-size:13.5px">Hirdetési keret (nettó, legalább '+fts(x.keretMin)+')<input class="num" id="mKeret" inputmode="numeric" value="'+x.keretMin+'"></label>';
+    if(x.tetel==='ujrainditas'&&x.arWeb)o+='<label class="chk"><input type="checkbox" id="mWeb" checked><span>A weboldalt is visszakapcsolom (+'+fts(x.arWeb)+' + áfa a 3 hónapra)</span></label>'});
   $('mOpc').innerHTML=o;$('mAszf').checked=false;$('mKorai').checked=false;$('mNote').textContent='';$('mGo').disabled=false;
   if($('mKeret'))$('mKeret').oninput=arTxt;if($('mWeb'))$('mWeb').onchange=arTxt;arTxt();show('mod')}
 $('mMegse').onclick=function(){$('mod').classList.add('hide')};
-$('mGo').onclick=function(){var x=MT;if(!$('mAszf').checked||!$('mKorai').checked){$('mNote').textContent='A rendeléshez mindkét jelölőnégyzet szükséges.';return}
-  var op={};if(x.tetel==='nyelv')op.nyelv=(x.opciok||{}).nyelv;if(x.tetel==='hird'){op.keret=Math.round(+String($('mKeret').value).replace(/\s/g,'')||0);if(op.keret<x.keretMin){$('mNote').textContent='A hirdetési keret legalább '+fts(x.keretMin)+' + áfa.';return}}
-  if(x.tetel==='ujrainditas')op.web=!!($('mWeb')&&$('mWeb').checked);
+$('mGo').onclick=function(){var V=MT;if(!$('mAszf').checked||!$('mKorai').checked){$('mNote').textContent='A rendeléshez mindkét jelölőnégyzet szükséges.';return}
+  var T=[],hib='';V.forEach(function(x){var op={};if(x.tetel==='nyelv')op.nyelv=(x.opciok||{}).nyelv;
+    if(x.tetel==='hird'){op.keret=Math.round(+String($('mKeret').value).replace(/\s/g,'')||0);if(op.keret<x.keretMin)hib='A hirdetési keret legalább '+fts(x.keretMin)+' + áfa.'}
+    if(x.tetel==='ujrainditas')op.web=!!($('mWeb')&&$('mWeb').checked);T.push({tetel:x.tetel,opciok:op})});
+  if(hib){$('mNote').textContent=hib;return}
   var b=this;b.disabled=true;$('mNote').textContent='Rögzítés…';
-  fetch(API+'ip-utorendeles',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({k:k,tetel:x.tetel,opciok:op,aszf:true,korai:true})}).then(function(r){return r.json()}).then(function(j){
+  fetch(API+'ip-utorendeles',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({k:k,tetelek:T,tetel:T[0].tetel,opciok:T[0].opciok,aszf:true,korai:true})}).then(function(r){return r.json()}).then(function(j){
     if(j&&j.ok){$('mod').classList.add('hide');$('szNote').textContent=j.uzenet||'Rögzítettük a rendelését.';extra()}else{b.disabled=false;$('mNote').textContent=(j&&j.hiba)||'Nem sikerült, kérjük, próbálja újra.'}}).catch(function(){b.disabled=false;$('mNote').textContent='Nem sikerült, kérjük, próbálja újra.'})};
 function extra(){fetch(API+'ip-atadas-extra?k='+encodeURIComponent(k),{cache:'no-store'}).then(function(r){return r.json()}).then(function(x){
   if(!x||!x.ok)return;
