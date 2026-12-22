@@ -223,10 +223,17 @@ var BDG={aktiv:['ok','Aktív'],megvan:['ok','Elkészült'],nincs:['ki','Nincs me
 var AFA=.27,MT=null;
 function fts(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Ft'}
 var SL=[],SEL={};
-function rendelheto(L){var web=L.filter(function(x){return x.id==='web'})[0],webR=web&&web.gomb==='rendel',webF=web&&web.allapot==='fizetesre_var',sAkt=L.some(function(x){return x.id==='seta'&&x.allapot==='aktiv'});
-  L.forEach(function(x){if((webR||webF)&&sAkt&&!x.gomb&&(x.id==='hird'||/^nyelv-/.test(x.id))&&(x.allapot==='nincs'||x.allapot==='lejart')){x.gomb='rendel';x.tetel=x.id==='hird'?'hird':'nyelv';if(webR){x.kellWeb=true;if(x.megj==='A weboldal mellé rendelhető.')x.megj='A weboldallal együtt rendelhető.'}else if(x.megj==='A weboldal mellé rendelhető.')delete x.megj}});return L}
-function szolg(L){SL=rendelheto(L);SEL={};var h=L.map(function(x,i){var b=BDG[x.allapot]||['ki',''];var ar=x.gomb==='rendel'&&x.ar?'<small>'+fts(x.ar)+' + áfa'+(x.tetel==='hird'?' + hirdetési keret':'')+'</small>':'';
-  var btn=x.gomb==='rendel'?(x.tetel==='ujrainditas'?'<button class="btn" data-sz="'+i+'">Újraindítás</button>':'<input type="checkbox" class="pip" data-pip="'+i+'" aria-label="'+esc(x.nev)+' kiválasztása">'):x.gomb==='hosszabbit'?'<button class="btn ghost" data-hossz="1">Meghosszabbítás</button>':'';
+var ARJ=null;try{fetch('/arak.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){ARJ=j;if(SL.length)szolg(SL)}).catch(function(){})}catch(e){}
+function rendelheto(L){var g=function(id){return L.filter(function(x){return x.id===id})[0]};var s=g('seta'),web=g('web');
+  // lejárt tárolás: újraindítás a kosárban (az árat az ártáblából számoljuk)
+  if(s&&s.allapot==='lejart'&&s.gomb==='hosszabbit'&&ARJ&&ARJ.tarolas){s.gomb='rendel';s.tetel='ujrainditas';s.ar=3*ARJ.tarolas.seta;s.arWeb=web&&web.allapot!=='nincs'&&web.allapot!=='fizetesre_var'?3*ARJ.tarolas.web:0;s.megj='A tárolás lejárt, a séta szünetel. Három hónapra újraindítható.'}
+  var ujra=s&&s.tetel==='ujrainditas'&&s.gomb==='rendel',sAkt=s&&s.allapot==='aktiv';
+  // az újraindítással együtt a többi szolgáltatás is rendelhető
+  if(ujra)L.forEach(function(x){if(x.id!=='seta'&&!x.gomb&&x.ar&&(x.allapot==='nincs'||x.allapot==='lejart')&&x.megj!=='Csak eladó ingatlanhoz kérhető.'){x.gomb='rendel';x.tetel=x.id==='hird'?'hird':/^nyelv-/.test(x.id)?'nyelv':x.id;x.kellSeta=true;x.megj='A séta újraindításával együtt rendelhető.'}});
+  var webR=web&&web.gomb==='rendel',webF=web&&web.allapot==='fizetesre_var';
+  L.forEach(function(x){if((webR||webF)&&(sAkt||ujra)&&(x.gomb==='rendel'||!x.gomb)&&(x.id==='hird'||/^nyelv-/.test(x.id))&&(x.allapot==='nincs'||x.allapot==='lejart')){if(!x.gomb){x.gomb='rendel';x.tetel=x.id==='hird'?'hird':'nyelv'}if(webR&&web.allapot==='nincs'){x.kellWeb=true;x.megj=ujra?'A séta újraindításával és a weboldallal együtt rendelhető.':'A weboldallal együtt rendelhető.'}else if(x.megj==='A weboldal mellé rendelhető.')delete x.megj}});return L}
+function szolg(L){SL=rendelheto(L);SEL={};var h=L.map(function(x,i){var b=BDG[x.allapot]||['ki',''];var ar=x.gomb==='rendel'&&x.ar?'<small>'+(x.tetel==='ujrainditas'?'Újraindítás 3 hónapra: ':'')+fts(x.ar)+' + áfa'+(x.tetel==='hird'?' + hirdetési keret':'')+'</small>':'';
+  var btn=x.gomb==='rendel'?'<input type="checkbox" class="pip" data-pip="'+i+'" aria-label="'+esc(x.nev)+' kiválasztása">':x.gomb==='hosszabbit'?'<button class="btn ghost" data-hossz="1">Meghosszabbítás</button>':'';
   return '<div class="szr" id="szr'+i+'"><span class="t"><b>'+esc(x.nev)+'<span class="bdg '+b[0]+'">'+b[1]+'</span></b>'+(x.megj?'<small>'+esc(String(x.megj).replace(/(\d{4}-\d{2}-\d{2})-ig/,function(m,d){return dts(d,'ig')}))+'</small>':'')+ar+'</span>'+btn+'</div>'}).join('');
   $('szLista').innerHTML=h;show('sSzolg');kosar();
   $('szLista').onclick=function(ev){var p=ev.target.closest('input.pip');if(p){valt(+p.getAttribute('data-pip'),p.checked);return}
@@ -235,8 +242,11 @@ function szolg(L){SL=rendelheto(L);SEL={};var h=L.map(function(x,i){var b=BDG[x.
     var x=L[+t.getAttribute('data-sz')];if(x)nyit([x])}}
 function valt(i,on){var x=SL[i];if(!x)return;if(on)SEL[i]=1;else delete SEL[i];
   var wi=-1;SL.forEach(function(y,j){if(y.id==='web'&&y.gomb==='rendel')wi=j});
+  var si=-1;SL.forEach(function(y,j){if(y.tetel==='ujrainditas'&&y.gomb==='rendel')si=j});
   if(on&&x.kellWeb&&wi>=0)SEL[wi]=1;
+  if(on&&(x.kellSeta||(x.kellWeb&&wi>=0&&SL[wi].kellSeta))&&si>=0)SEL[si]=1;
   if(!on&&x.id==='web')SL.forEach(function(y,j){if(y.kellWeb)delete SEL[j]});
+  if(!on&&x.tetel==='ujrainditas')SL.forEach(function(y,j){if(y.kellSeta||y.kellWeb&&wi>=0&&SL[wi].kellSeta)delete SEL[j]});
   SL.forEach(function(y,j){var q=document.querySelector('[data-pip="'+j+'"]');if(q)q.checked=!!SEL[j];var r=$('szr'+j);if(r)r.classList.toggle('sel',!!SEL[j])});kosar()}
 function valasztott(){return Object.keys(SEL).map(function(j){return SL[+j]}).filter(Boolean)}
 function kosar(){var V=valasztott();if(!V.length){$('kos').classList.add('hide');return}var n=0;V.forEach(function(x){n+=x.ar||0});
@@ -247,7 +257,7 @@ function arTxt(){var V=MT;if(!V)return;var n=0;V.forEach(function(x){n+=x.ar||0;
 function nyit(V){MT=V;var egy=V.length===1?V[0]:null;
   $('mCim').textContent=egy?(egy.tetel==='ujrainditas'?'A 3D séta újraindítása, 3 hónap':egy.nev):'Rendelése';
   $('mLeir').textContent=egy?(LEIR[egy.tetel]||''):'';
-  var o=egy?'':'<div style="margin-top:6px">'+V.map(function(x){return '<div class="kt"><span>'+esc(x.nev)+'</span><b>'+fts(x.ar||0)+'</b></div>'}).join('')+'</div>';
+  var o=egy?'':'<div style="margin-top:6px">'+V.map(function(x){return '<div class="kt"><span>'+(x.tetel==='ujrainditas'?'A 3D séta újraindítása, 3 hónap':esc(x.nev))+'</span><b>'+fts(x.ar||0)+'</b></div>'}).join('')+'</div>';
   V.forEach(function(x){if(x.tetel==='hird')o+='<label style="display:block;margin-top:12px;font-size:13.5px">Hirdetési keret (nettó, legalább '+fts(x.keretMin)+')<input class="num" id="mKeret" inputmode="numeric" value="'+x.keretMin+'"></label>';
     if(x.tetel==='ujrainditas'&&x.arWeb)o+='<label class="chk"><input type="checkbox" id="mWeb" checked><span>A weboldalt is visszakapcsolom (+'+fts(x.arWeb)+' + áfa a 3 hónapra)</span></label>'});
   $('mOpc').innerHTML=o;$('mAszf').checked=false;$('mKorai').checked=false;$('mNote').textContent='';$('mGo').disabled=false;
