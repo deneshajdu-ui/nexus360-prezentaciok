@@ -36,7 +36,9 @@ kiado=ADAT.get('tipus','Eladó').lower().startswith('kiad')
 hely=ADAT['telepules']+(' '+ADAT['kerulet'] if ADAT.get('kerulet') else '')
 KICK=(('KIADÓ ' if kiado else 'ELADÓ ')+ADAT.get('ingatlan','lakás').upper()+' · '+hely.upper())
 FEL=ADAT.get('foto_feliratok',[])
-rend=[int(x) for x in ADAT.get('foto_sorrend',[])] or list(range(1,len(FEL)+1))
+import re as _re
+NF=len([x for x in os.listdir(KD) if _re.fullmatch(r'\d\d\.jpg',x)])
+rend=[int(x) for x in ADAT.get('foto_sorrend',[]) if int(x)<=NF] or list(range(1,(len(FEL) or NF)+1))
 mozg=['in','R','out','R','in','L','out']
 SB=[]
 if ADAT.get('video_jelenetek'):
