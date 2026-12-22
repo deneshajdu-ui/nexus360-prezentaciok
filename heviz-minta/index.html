@@ -304,6 +304,18 @@ h1,h2,h3,.hp,.fact b,.pricebox b,.mbar b,.cover b,.band h3{font-variant-numeric:
 .wm{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-24deg);font:600 clamp(90px,19vw,260px)/1 "Libre Franklin",sans-serif;letter-spacing:.18em;color:rgba(0,35,73,.065);-webkit-text-stroke:1.5px rgba(255,255,255,.16);pointer-events:none;z-index:60;user-select:none;white-space:nowrap}
 .f .ck{display:flex!important;align-items:flex-start;gap:10px}
 .f .ck input[type=checkbox]{flex:none;width:18px!important;height:18px!important;min-width:18px;margin:2px 0 0!important;padding:0!important;accent-color:#002349;appearance:auto}
+/* mobil: a nyitókép teljes egészében látszik, a szöveg alatta */
+@media(max-width:760px){
+.hero{height:auto!important;min-height:0!important;background:#002349;display:flex;flex-direction:column}
+.hero .bg{position:relative!important;inset:auto!important;width:100%;aspect-ratio:4/3;flex:none;transform:none!important;background-size:cover;background-position:center!important}
+.hero::after{display:none!important}
+.hero .in{height:auto!important;padding:24px 0 30px!important;justify-content:flex-start!important}
+.hero h1{font-size:clamp(30px,8.6vw,38px)!important;line-height:1.06!important;max-width:none!important;margin:12px 0 10px!important}
+.hero .sub{font-size:15px!important;margin:0 0 18px!important}
+.hero .row{flex-direction:column;align-items:stretch}
+.hero .row .btn{width:100%;justify-content:center;text-align:center}
+.pricebox{order:-1;align-self:flex-start;margin:0 0 6px!important}
+}
 </style>
 </head><body data-allapot="elado">
 <div class="sold">Ez az ingatlan elkelt. Köszönjük az érdeklődést.</div>
