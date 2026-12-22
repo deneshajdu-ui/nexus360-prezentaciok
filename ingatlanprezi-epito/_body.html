@@ -1,0 +1,138 @@
+<body data-allapot="{{ allapot }}">
+<div class="sold">Ez az ingatlan {{ 'kiadva' if kiado else 'elkelt' }}. Köszönjük az érdeklődést.</div>
+{% if elonezet %}<div class="minta">Előnézet: ez az oldal még nincs élesítve, csak jóváhagyásra látható.</div>{% endif %}
+{% if minta %}<div class="minta">Ez egy <b>mintaoldal</b>: így néz ki az ingatlan saját weboldala, amit az Ingatlanprezivel kap.</div>
+<div class="wm" aria-hidden="true">MINTA</div>{% endif %}
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#"><i></i>{{ rovid }}</a>
+    <nav class="mn" id="mn">
+      <a href="#seta">3D séta</a><a href="#leiras">Leírás</a><a href="#fotok">Fotók</a>{% if alaprajz or makett %}<a href="#alaprajz">Alaprajz</a>{% endif %}{% if kornyek %}<a href="#kornyek">Környék</a>{% endif %}
+    </nav>
+    <button class="shr" type="button" aria-label="Megosztás">{{ IKON_SHR }}</button>
+    <span class="hp">{{ ar_rovid }}</span>
+    <a class="btn bl sm" href="#erdeklodes">Érdeklődöm</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="bg" id="hbg" style="background-image:url(kep/{{ hero }}.jpg)"></div>
+  <div class="wrap in">
+    <span class="kick"><i></i>{{ kicker }}</span>
+    <h1>{{ cim }}</h1>
+    <p class="sub">{{ alcim }}</p>
+    <div class="row">
+      <a class="btn pk" href="#seta">Bejárom 3D-ben</a>
+      <a class="btn gh" href="#erdeklodes">Megtekintést kérek</a>
+      <div class="pricebox"><b>{{ ar_szoveg }}</b>{% if ar_al %}<small>{{ ar_al }}</small>{% endif %}</div>
+    </div>
+  </div>
+</section>
+
+<div class="facts"><div class="wrap"><div class="grid rv" style="grid-template-columns:repeat({{ tenyek|length }},1fr)">
+{% for t in tenyek %}  <div class="fact">{{ IKONOK.get(t.ikon, IKONOK['haz']) }}<b>{{ t.cim }}</b><small>{{ t.al }}</small></div>
+{% endfor %}</div></div></div>
+
+<section class="s" id="seta"><div class="wrap">
+  <p class="eyebrow rv">3D virtuális séta</p>
+  <h2 class="rv">Járja be, mintha ott lenne</h2>
+  <p class="lead rv">Minden helyiség, minden sarok. Nézzen körül, mérjen, és nézze meg makettként is, mielőtt időpontot kér.</p>
+  <div class="tour rv" id="tour" style="background-image:url(kep/{{ 'makett' if makett else hero }}.jpg)">
+    <div class="cover" id="tcov"><div><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4v16l13-8z"/></svg></span><b>3D virtuális séta indítása</b><small>Húzza az egeret vagy az ujját a körbenézéshez</small></div></div>
+  </div>
+  <div class="tourlinks rv"><a class="chip" href="https://my.matterport.com/show/?m={{ matterport }}" target="_blank" rel="noopener">Megnyitás teljes képernyőn ↗</a>{% if alaprajz %}<a class="chip" href="#alaprajz">Alaprajz</a>{% endif %}<a class="chip" href="#fotok">Fotók</a><button class="chip shrc" type="button">Megosztás</button></div>
+</div></section>
+
+<section class="s" id="leiras"><div class="wrap desc">
+  <div class="txt">
+    <p class="eyebrow rv">Az ingatlanról</p>
+    <h2 class="rv">{{ leiras_cim }}</h2>
+    <div class="rv">
+{% for p in leiras %}      <p>{{ p }}</p>
+{% endfor %}    </div>
+{% if kiemelesek %}    <ul class="hl rv">
+      {% for k in kiemelesek %}<li>{{ k }}</li>{% endfor %}
+    </ul>{% endif %}
+  </div>
+  <aside class="side rv"><p class="eyebrow">Részletek</p>
+    <div class="det">
+{% for r in reszletek %}      <div><span>{{ r[0] }}</span><b>{{ r[1] }}</b></div>
+{% endfor %}    </div>
+{% if telefon %}    <a class="btn" href="tel:{{ telefon|replace(' ','') }}" style="margin-top:18px">Hívom: {{ telefon }}</a>
+{% endif %}    <a class="btn bl" href="#erdeklodes" style="margin-top:18px">Érdeklődöm</a>
+  </aside>
+</div></section>
+
+{% if savok|length > 0 %}<div class="band"><div class="bg" style="background-image:url(kep/{{ savok[0].f }}.jpg)"></div><div class="cap wrap"><p>{{ savok[0].k }}</p><h3>{{ savok[0].c }}</h3></div></div>{% endif %}
+
+<section class="s" id="fotok"><div class="wrap">
+  <p class="eyebrow rv">Fotók</p>
+  <h2 class="rv">{{ fotok|length }} fotó, nagyítható</h2>
+  <div class="gal rv" id="gal">
+{% for f in fotok %}    <a{% if loop.index > 8 %} class="more"{% endif %} href="kep/{{ f.f }}.jpg" data-c="{{ f.c }}"><img src="kep/{{ f.f }}k.jpg" alt="{{ f.c }}" loading="lazy"></a>
+{% endfor %}  </div>
+{% if fotok|length > 8 %}  <div class="galbtn rv"><button class="btn" id="galmore">Mind a {{ fotok|length }} fotó</button></div>{% endif %}
+</div></section>
+
+{% if video %}<section class="s"><div class="wrap">
+  <p class="eyebrow rv">Videó</p>
+  <h2 class="rv">Videó {{ 'a lakásról' if ingatlan == 'lakás' else 'az ingatlanról' }}</h2>
+  <div class="vid rv"><video src="kep/video.mp4" poster="kep/video.jpg" controls playsinline preload="metadata"></video></div>
+</div></section>{% endif %}
+
+{% if alaprajz or makett %}<section class="s" id="alaprajz"><div class="wrap">
+  <p class="eyebrow rv">{{ 'Alaprajz és makett' if alaprajz and makett else ('Alaprajz' if alaprajz else 'Makett') }}</p>
+  <h2 class="rv">Hogyan kapcsolódnak a terek</h2>
+  <div class="plans">
+{% if alaprajz %}    <div class="card rv"><h3>Alaprajz</h3><p>Vigye fölé az egeret a nagyításhoz.</p>
+      <div class="plan" id="plan"><img src="kep/alaprajz.png" alt="Az ingatlan sematikus alaprajza méretekkel"></div>
+{% if helyisegek %}      <div class="rooms">{% for h in helyisegek %}<span>{{ h }}</span>{% endfor %}</div>{% endif %}
+      <p class="note">A méretek tájékoztató jellegűek.</p>
+    </div>
+{% endif %}{% if makett %}    <div class="card rv"><h3>Makettnézet</h3><p>Mozgassa fölötte az egeret, és megfordul.</p>
+      <div class="makett" id="mak"><img src="kep/makett.jpg" alt="Az ingatlan makettnézete a 3D sétából"></div>
+    </div>
+{% endif %}  </div>
+</div></section>{% endif %}
+
+{% if savok|length > 1 %}<div class="band"><div class="bg" style="background-image:url(kep/{{ savok[1].f }}.jpg)"></div><div class="cap wrap"><p>{{ savok[1].k }}</p><h3>{{ savok[1].c }}</h3></div></div>{% endif %}
+
+{% if kornyek %}<section class="s" id="kornyek"><div class="wrap">
+  <p class="eyebrow rv">Környék</p>
+  <h2 class="rv">{{ kornyek.cim }}</h2>
+  <div class="loc">
+    {% if kornyek.bbox %}<div class="map rv"><iframe title="Térkép: {{ kornyek.felirat }}" src="https://www.openstreetmap.org/export/embed.html?bbox={{ kornyek.bbox|replace(',','%2C') }}&amp;layer=mapnik" loading="lazy"></iframe><span class="mc">{{ kornyek.felirat }}</span><span class="fb">Térkép: {{ kornyek.felirat }}</span></div>{% endif %}
+    <div class="rv">
+{% if kornyek.tavolsagok %}      <ul class="dist">
+{% for d in kornyek.tavolsagok %}        <li><span>{{ d[0] }}</span><b>{{ d[1] }}</b></li>
+{% endfor %}      </ul>{% endif %}
+      <p class="note">A térkép csak a környéket mutatja. A pontos címet a megtekintés egyeztetésekor küldjük el.</p>
+    </div>
+  </div>
+</div></section>{% endif %}
+
+<section class="contact" id="erdeklodes"><div class="wrap">
+  <div>
+    <p class="eyebrow">Érdeklődés</p>
+    <h2>Megnézné személyesen?</h2>
+    <p class="lead soldmsg">Ez az ingatlan {{ 'kiadva' if kiado else 'elkelt' }}, ezért új érdeklődést már nem fogadunk.</p>
+    <p class="lead ctxt">Írja meg, mikor lenne jó. Az üzenetet közvetlenül a tulajdonos kapja meg, és ő keresi Önt a megtekintés időpontja miatt.</p>
+  </div>
+  <form class="f" id="frm">
+    <div class="two"><label>Név<input name="nev" required autocomplete="name"></label><label>Telefon<input name="tel" type="tel" required autocomplete="tel"></label></div>
+    <label>E-mail<input name="email" type="email" required autocomplete="email"><input name="web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"></label>
+    <label>Üzenet<textarea name="uzenet" rows="4" placeholder="Például: a jövő héten délután ráérek."></textarea></label>
+    <label class="ck"><input type="checkbox" name="megtekintes" checked> Megtekintést kérek</label>
+    <label class="ck"><input type="checkbox" required> Elolvastam az <a href="https://ingatlanprezi.nexus360.hu/adatvedelem/" target="_blank" rel="noopener">adatkezelési tájékoztatót</a>, és hozzájárulok, hogy az adataimat az érdeklődés megválaszolásához kezeljék.</label>
+    <button class="btn bl" type="submit">Elküldöm</button>
+    <div class="ok">Köszönjük, az üzenetét továbbítottuk a tulajdonosnak.</div>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <span>{{ kicker }} · {{ rovid_lab }}</span>
+  <span class="mk">Az oldalt az Ingatlanprezi készítette · <a href="https://ingatlanprezi.nexus360.hu/" target="_blank" rel="noopener">ingatlanprezi.nexus360.hu</a> · <a href="https://ingatlanprezi.nexus360.hu/adatvedelem/" target="_blank" rel="noopener">Adatkezelés</a></span>
+</div></footer>
+
+<div class="mbar" id="mbar"><div><b>{{ ar_rovid }}</b><small>{{ rovid_lab }}</small></div><button class="shr" type="button" aria-label="Megosztás">{{ IKON_SHR }}</button><a class="btn bl sm" href="#erdeklodes">Érdeklődöm</a></div>
+

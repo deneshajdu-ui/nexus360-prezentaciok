@@ -1,0 +1,45 @@
+<!-- Sütisáv és Meta-pixel (csak marketing-hozzájárulás után) -->
+<style>
+.nxc{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9998;width:min(560px,calc(100vw - 24px));background:#fff;color:#1f2330;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.28);padding:18px 20px;font:400 14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:none}
+.nxc.on{display:block}
+.nxc b{display:block;font-size:15px;margin-bottom:4px}
+.nxc p{margin:0 0 12px}
+.nxc a{color:inherit}
+.nxc .r{display:flex;flex-wrap:wrap;gap:8px}
+.nxc button{flex:1 1 0;min-width:120px;border:1px solid #cfd3dc;background:#fff;color:#1f2330;border-radius:10px;padding:10px 12px;font:600 13.5px/1.2 inherit;font-family:inherit;cursor:pointer}
+.nxc button.ok{background:#1f2330;color:#fff;border-color:#1f2330}
+.nxcl{position:fixed;left:12px;bottom:12px;z-index:9997;font:500 12px system-ui,sans-serif;background:rgba(255,255,255,.9);border:1px solid #ddd;border-radius:99px;padding:6px 10px;cursor:pointer;display:none;color:#333}
+.nxcl.on{display:block}
+</style>
+<div class="nxc" id="nxc" role="dialog" aria-label="Sütibeállítások">
+  <b>Sütik ezen az oldalon</b>
+  <p>Ha elfogadja, a Meta (Facebook, Instagram) sütije is betöltődik, hogy a hirdetéseinket azoknak mutathassuk, akiket érdekelhet. <a href="https://ingatlanprezi.nexus360.hu/adatvedelem/" target="_blank" rel="noopener">Adatkezelés</a></p>
+  <div class="r"><button type="button" data-v="0">Nem fogadom el</button><button type="button" class="ok" data-v="1">Elfogadom</button></div>
+</div>
+<button type="button" class="nxcl" id="nxcl">Sütibeállítások</button>
+<script>
+(()=>{
+const PIXEL='417164957408436',K='nx_suti_v1';
+const box=document.getElementById('nxc'),link=document.getElementById('nxcl');
+let all=null;try{all=localStorage.getItem(K)}catch(_){}
+let loaded=false;
+function load(){if(loaded)return;loaded=true;
+ !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+ fbq('init',PIXEL);fbq('track','PageView');}
+window.nxEv=function(name,params){try{if(loaded&&window.fbq){(['Lead','Contact','ViewContent','Schedule'].includes(name)?fbq('track',name,params||{}):fbq('trackCustom',name,params||{}))}}catch(_){}};
+window.nxLead=function(p){window.nxEv('Lead',p)};
+function set(v){try{localStorage.setItem(K,v)}catch(_){}box.classList.remove('on');link.classList.add('on');if(v==='1')load()}
+box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.v)));
+link.addEventListener('click',()=>{box.classList.add('on');link.classList.remove('on')});
+if(all==='1'){load();link.classList.add('on')}else if(all==='0'){link.classList.add('on')}else{box.classList.add('on')}
+// gombok mérése
+document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a)return;const h=a.getAttribute('href')||'';
+ if(/wa\.me|whatsapp/.test(h))nxEv('Contact',{csatorna:'whatsapp'});
+ else if(h.startsWith('tel:'))nxEv('Contact',{csatorna:'telefon'});
+ else if(h.startsWith('mailto:'))nxEv('Contact',{csatorna:'email'});
+ else if(/matterport\.com/.test(h)||a.id==='tcov')nxEv('ViewContent',{tartalom:'3d_seta'});
+ else if(a.id==='wFull')nxEv('ViewContent',{tartalom:'mintaoldal'});
+ else if(h==='#kalkulator')nxEv('Kalkulator_megnyitas');
+},true);
+})();
+</script>

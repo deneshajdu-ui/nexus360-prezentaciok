@@ -1,0 +1,63 @@
+name: Lakásoldal építése
+
+on:
+  repository_dispatch:
+    types: [lakasoldal]
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "A lakásoldal azonosítója (pl. budapest-xi-k7f3)"
+        required: true
+
+concurrency:
+  group: lakasoldal
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  epites:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SLUG: ${{ github.event.client_payload.slug || github.event.inputs.slug }}
+      VISSZAJELZES: https://nexus360hu.app.n8n.cloud/webhook/ip-lakasoldal-kesz
+    steps:
+      - name: Építő (main)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main
+          sparse-checkout: ingatlanprezi-epito
+      - name: Bejövő anyag (bejovo ág)
+        uses: actions/checkout@v4
+        with:
+          ref: bejovo
+          path: bejovo
+      - name: Élő oldal (ingatlanprezi ág)
+        uses: actions/checkout@v4
+        with:
+          ref: ingatlanprezi
+          path: site
+      - name: Eszközök
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 > /dev/null
+          pip install -q pillow jinja2 numpy opencv-python-headless
+      - name: Oldal és videó
+        run: |
+          test -n "$SLUG" && test -f "bejovo/$SLUG/adat.json"
+          python3 main/ingatlanprezi-epito/build.py "bejovo/$SLUG" site --video
+      - name: Kitétel
+        run: |
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A "$SLUG"
+          git commit -m "Lakásoldal: $SLUG" || echo "nincs változás"
+          git push origin HEAD:ingatlanprezi
+      - name: Visszajelzés az n8n-nek
+        if: always()
+        run: |
+          curl -s -X POST "$VISSZAJELZES" -H 'Content-Type: application/json' \
+            -d "{\"slug\":\"$SLUG\",\"allapot\":\"${{ job.status }}\",\"futas\":\"${{ github.run_id }}\"}" || true
