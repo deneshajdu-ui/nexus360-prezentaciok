@@ -408,6 +408,8 @@ const $=id=>document.getElementById(id);
 $('helyek').innerHTML=ALL.map(a=>'<option value="'+a[0]+'">').join('');
 $('opts').innerHTML=ADD.map(a=>'<label class="opt" id="o-'+a.id+'"><input type="checkbox" id="c-'+a.id+'"><span><b>'+a.nev+'</b><small>'+a.leir+'</small></span><span class="pr">'+(a.ar==null?'ár hamarosan':ft(br(a.ar)))+'</span></label>').join('');
 let state={};
+// árak egy helyről (ingatlanprezi.nexus360.hu/arak.json); ha nem érhető el, a fenti értékek maradnak
+fetch('https://ingatlanprezi.nexus360.hu/arak.json',{cache:'no-store'}).then(r=>r.json()).then(A=>{if(!A||!A.seta)return;P.alap=A.seta.alap;P.alapM2=A.seta.alapM2;P.m2Dij=A.seta.m2Dij;P.km=A.seta.km;P.afa=A.afa;P.tarolas=A.tarolas.seta;const K=A.kiegeszitok||{};for(const a of ADD){const k=K[a.ny?'nyelv':a.id];if(k&&k.ar){a.ar=k.ar;const s=document.querySelector('#o-'+a.id+' .pr');if(s)s.textContent=ft(br(a.ar))}}try{calc()}catch(e){}}).catch(()=>{});
 const AJ=(()=>{try{const u=new URLSearchParams(location.search).get('ajanlo')||'';if(/^[A-Za-z0-9]{8}$/.test(u)){sessionStorage.setItem('ip_ajanlo',u);return u}return sessionStorage.getItem('ip_ajanlo')||''}catch(e){return ''}})();
 if(AJ){const d=document.createElement('div');d.className='ajsav';d.textContent='Ismerőse ajánlásával érkezett: az első sétájából 6 350 Ft kedvezményt kap.';d.style.cssText='background:#2B00FF;color:#fff;text-align:center;font:600 14px Montserrat,Arial,sans-serif;padding:9px 14px';document.body.insertBefore(d,document.body.firstChild);}
 function hely(){const v=$('hely').value.trim().toLowerCase();if(!v)return{km:0,ok:true,nev:''};

@@ -1,0 +1,12 @@
+{
+  "frissitve": "2026-12-22",
+  "afa": 0.27,
+  "seta": { "alap": 64000, "alapM2": 40, "m2Dij": 300, "km": 235 },
+  "kiegeszitok": {
+    "web": { "nev": "Saját weboldal az ingatlannak", "ar": 29000 },
+    "nyelv": { "nev": "Idegen nyelvű weboldal", "ar": 12000, "kell": "web", "nyelvek": ["angol", "német"] },
+    "ertek": { "nev": "Piaci értékmegállapítás", "ar": 25000 },
+    "hird": { "nev": "Facebook- és Instagram-hirdetés, 30 nap", "ar": 49000, "kell": "web", "keretMin": 45000 }
+  },
+  "tarolas": { "seta": 2990, "web": 1500, "honap": 3 }
+}
