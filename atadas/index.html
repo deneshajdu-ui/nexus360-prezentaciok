@@ -85,9 +85,15 @@ ol.steps{margin:0;padding-left:20px}ol.steps li{margin:6px 0}
   </section>
   <section class="card hide" id="sSeta">
     <h2>3D virtuális séta</h2>
-    <p class="lead">Ezt a linket másolja be a hirdetésébe. Ugyanez a séta jelenik meg az ingatlan weboldalán is.</p>
+    <p class="lead">Ugyanez a séta jelenik meg az ingatlan weboldalán is.</p>
     <div class="embed"><iframe id="ifr" title="3D virtuális séta" allow="xr-spatial-tracking; fullscreen" allowfullscreen loading="lazy"></iframe></div>
-    <div class="linkrow"><input id="setaLink" readonly aria-label="A 3D virtuális séta linkje"><button class="btn" data-copy="setaLink">Link másolása</button><a class="btn ghost" id="setaOpen" target="_blank" rel="noopener">Megnyitás új lapon</a></div>
+    <div class="grp">A hirdetésekhez (ingatlan.com és más portálok)</div>
+    <div class="linkrow" style="margin-top:0"><input id="setaLink" readonly aria-label="A 3D virtuális séta linkje"><button class="btn" data-copy="setaLink">Link másolása</button><a class="btn ghost" id="setaOpen" target="_blank" rel="noopener">Megnyitás új lapon</a></div>
+    <div id="mertBox" class="hide">
+      <div class="grp">Megosztáshoz (üzenet, e-mail, Facebook)</div>
+      <div class="linkrow" style="margin-top:0"><input id="mertLink" readonly aria-label="A séta megosztható linkje"><button class="btn" data-copy="mertLink">Link másolása</button></div>
+      <p class="note">Ha a sétát Ön küldi el valakinek, ezt a linket használja. Ugyanarra a sétára visz, de így a havi statisztikában látja, hányszor nyitották meg.</p>
+    </div>
   </section>
 
   <section class="card hide" id="sWeb">
@@ -109,7 +115,7 @@ ol.steps{margin:0;padding-left:20px}ol.steps li{margin:6px 0}
 
   <section class="card hide" id="sStat">
     <h2>Havi statisztika</h2>
-    <p class="lead">Hónapról hónapra, hányan nézték meg az ingatlan weboldalát, és mit csináltak rajta. A hónap utolsó napján zárul, addig a számok folyamatosan frissülnek.</p>
+    <p class="lead" id="statLead">Hónapról hónapra, hányszor nyitották meg a sétát és az ingatlan weboldalát. A hónap utolsó napján zárul, addig a számok folyamatosan frissülnek.</p>
     <div class="scroll" id="statWeb"></div>
     <div id="statHird" class="hide">
       <div class="grp">Facebook és Instagram hirdetés</div>
@@ -127,7 +133,7 @@ ol.steps{margin:0;padding-left:20px}ol.steps li{margin:6px 0}
   <section class="card hide" id="sHow">
     <h2>Így teszi be a sétát a hirdetésébe</h2>
     <ol class="steps">
-      <li>Fent a „Link másolása” gombbal másolja ki a séta linkjét.</li>
+      <li>Fent, a hirdetésekhez szánt „Link másolása” gombbal másolja ki a séta linkjét.</li>
       <li>Nyissa meg a hirdetését szerkesztésre. Az ingatlan.com-on és a legtöbb hirdetési oldalon van külön mező a virtuális séta vagy 3D túra linkjének.</li>
       <li>Illessze be oda a linket, és mentse a hirdetést. Ha nincs ilyen mező, írja be a hirdetés szövegébe.</li>
     </ol>
@@ -194,14 +200,13 @@ function extra(){fetch(API+'ip-atadas-extra?k='+encodeURIComponent(k),{cache:'no
         else{$('arNote').textContent=(j&&j.hiba)||'Nem sikerült menteni, kérjük, próbálja újra.'}}).catch(function(){b.disabled=false;$('arNote').textContent='Nem sikerült menteni, kérjük, próbálja újra.'})};
     show('sAr')}
   var S=x.stat||[],h='';
-  if(x.web){
-    h=S.length?'<table class="stab"><thead><tr><th>Időszak</th><th>Látogatás</th><th>3D séta</th><th>Galéria</th><th>Videó</th><th>Megosztás</th><th>Érdeklődés</th><th>Telefon</th></tr></thead><tbody>'+S.map(function(r){return'<tr><td>'+per(r.tol,r.ig)+(r.folyamatban?'<span class="tag">folyamatban</span>':'')+'</td><td>'+r.megnyitas+'</td><td>'+r.seta+'</td><td>'+r.galeria+'</td><td>'+r.video+'</td><td>'+r.megosztas+'</td><td>'+r.erdeklodes+'</td><td>'+r.telefon+'</td></tr>'}).join('')+'</tbody></table>':'<p class="empty">Az első adatok a weboldal indulása után jelennek meg.</p>';
-    $('statWeb').innerHTML=h}
-  else $('statWeb').classList.add('hide');
+  var W=!!x.web;
+  h=S.length?'<table class="stab"><thead><tr><th>Időszak</th>'+(W?'<th>Látogatás</th><th>3D séta az oldalon</th><th>Galéria</th><th>Videó</th><th>Megosztás</th><th>Érdeklődés</th><th>Telefon</th>':'')+'<th>Séta megosztott linkről</th></tr></thead><tbody>'+S.map(function(r){return'<tr><td>'+per(r.tol,r.ig)+(r.folyamatban?'<span class="tag">folyamatban</span>':'')+'</td>'+(W?'<td>'+r.megnyitas+'</td><td>'+r.seta+'</td><td>'+r.galeria+'</td><td>'+r.video+'</td><td>'+r.megosztas+'</td><td>'+r.erdeklodes+'</td><td>'+r.telefon+'</td>':'')+'<td>'+(r.setaLink||0)+'</td></tr>'}).join('')+'</tbody></table>':'<p class="empty">Az első adatok hamarosan megjelennek.</p>';
+  $('statWeb').innerHTML=h;
   if(x.hirdetes){var H=x.hirdetesSorok||[];
     $('statHirdT').innerHTML=H.length?'<table class="stab"><thead><tr><th>Időszak</th><th>Elérés</th><th>Megjelenés</th><th>Kattintás</th><th>Érdeklődő</th></tr></thead><tbody>'+H.slice().reverse().map(function(r){return'<tr><td>'+per(r.tol||'',r.ig||'')+(r.folyamatban?'<span class="tag">folyamatban</span>':'')+'</td><td>'+(r.eleres||0)+'</td><td>'+(r.megjelenes||0)+'</td><td>'+(r.kattintas||0)+'</td><td>'+(r.erdeklodo||0)+'</td></tr>'}).join('')+'</tbody></table>':'<p class="empty">A hirdetés adatai a kampány indulása után jelennek meg.</p>';
     $('statHird').classList.remove('hide')}
-  if(x.web||x.hirdetes)show('sStat');
+  show('sStat');
 }).catch(function(){})}
 fetch(API+'ip-atadas?k='+encodeURIComponent(k),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
   if(!d||!d.ok){hiba(d&&d.lejart);return}
@@ -211,7 +216,7 @@ fetch(API+'ip-atadas?k='+encodeURIComponent(k),{cache:'no-store'}).then(function
   $('cim').textContent='Elkészült a 3D virtuális sétája';
   $('alcim').textContent=d.cim||'';
   $('hmeta').textContent=d.lejarat?'Tárolás: '+dts(d.lejarat,'ig'):'';
-  if(d.seta){var u=d.seta;$('setaLink').value=u;$('setaOpen').href=u;var e=u.indexOf('?')>0?'&':'?';$('ifr').src=u+(/matterport/.test(u)?e+'play=1&qs=1':'');show('sSeta');show('sHow')}
+  if(d.seta){var u=d.seta;$('setaLink').value=u;$('setaOpen').href=u;if(d.szam){var kod=String(d.szam).toLowerCase().replace(/[^a-z0-9-]/g,'');fetch('/sl/'+kod+'.txt',{cache:'no-store'}).then(function(r){if(r.ok){$('mertLink').value=location.origin+'/s/'+kod;show('mertBox')}}).catch(function(){})}var e=u.indexOf('?')>0?'&':'?';$('ifr').src=u+(/matterport/.test(u)?e+'play=1&qs=1':'');show('sSeta');show('sHow')}
   if(d.web){$('webLink').value=d.web;$('webOpen').href=d.web;show('sWeb')}
   if(d.ertek)$('ertekTxt').textContent=', piaci értékmegállapítás';
   var F=d.fajlok||[];
