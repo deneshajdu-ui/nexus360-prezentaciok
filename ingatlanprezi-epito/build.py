@@ -38,6 +38,10 @@ def main():
     if ki.exists():
         shutil.rmtree(ki)
     kep.mkdir(parents=True)
+    if a.get("allapot") == "lezart":
+        (ki / "index.html").write_text('<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Az oldal már nem érhető el</title><style>body{font-family:Arial,sans-serif;max-width:560px;margin:80px auto;padding:0 20px;color:#333;line-height:1.6}a{color:#002349}</style></head><body><h1 style="font-weight:600;color:#002349">Az oldal már nem érhető el</h1><p>Ennek az ingatlannak a hirdetése lezárult.</p><p><a href="https://nexus360.hu/ingatlanprezi/">Ingatlanprezi · NEXUS360</a></p></body></html>', encoding="utf-8")
+        print("lezárva:", ki)
+        return
 
     # fotók: 01, 02, ... sorrendben; feliratok az adat.json-ból (ha van)
     fajlok = sorted([p for p in (be / "fotok").iterdir() if p.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")])
