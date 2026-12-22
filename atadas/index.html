@@ -69,6 +69,7 @@ ol.steps{margin:0;padding-left:20px}ol.steps li{margin:6px 0}
 .szr .btn{height:38px;padding:0 14px;font-size:13px;flex:none}
 .szr .pip{flex:none;width:24px;height:24px;accent-color:var(--b);cursor:pointer}
 .szr.sel{background:#F4F2FF;margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:10px}
+.zar{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.lnk{background:none;border:0;padding:0;color:var(--b);font:600 13.5px Montserrat,sans-serif;text-decoration:underline;cursor:pointer}
 .kos{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:14px;padding:12px 14px;border-radius:12px;background:#F4F2FF}
 .kos span{font:700 15px Montserrat,sans-serif}.kos span small{display:block;font:400 12.5px Roboto,sans-serif;color:var(--mut)}
 .kt{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.kt:first-child{border-top:0}.kt b{white-space:nowrap}
@@ -99,15 +100,11 @@ ol.steps{margin:0;padding-left:20px}ol.steps li{margin:6px 0}
     <div class="sz" id="szLista"></div>
     <div class="kos hide" id="kos"><span id="kosOssz"></span><button class="btn" id="kosGo">Tovább a rendeléshez</button></div>
     <div class="note" id="szNote"></div>
+    <div class="zar hide" id="zarBox"><button class="lnk" id="zarGo" type="button">Eladtam vagy kiadtam, lezárhatják a sétát</button>
+      <div class="hide" id="zarConf"><p class="lead" style="margin:8px 0">A sétát lezárjuk, tárolási díjat a továbbiakban nem kell fizetnie. A letölthető anyagok a megőrzési idő végéig itt maradnak.</p><div class="row2"><button class="btn" id="zarIgen" type="button">Igen, lezárom</button><button class="btn ghost" id="zarMegse" type="button">Mégsem</button></div></div>
+      <div class="note" id="zarNote"></div></div>
   </section>
 
-  <section class="card hide" id="sTar">
-    <h2 id="tarCim">Hogyan folytassuk?</h2>
-    <p class="lead" id="tarLead"></p>
-    <div class="opts" id="tarOpts"></div>
-    <button class="btn" id="tarGo" disabled>Választás elküldése</button>
-    <div class="note" id="tarNote"></div>
-  </section>
   <section class="card hide" id="sSeta">
     <h2>3D virtuális séta</h2>
     <p class="lead hide" id="setaLead">Ugyanez a séta jelenik meg az ingatlan weboldalán is.</p>
@@ -202,43 +199,44 @@ function tipus(f){var m=f.mime||'',n=(f.nev||'').toLowerCase();if(m.indexOf('ima
 function dl(f,n){return API+'ip-letoltes?k='+encodeURIComponent(k)+'&id='+encodeURIComponent(f.id)+(n?'&nezet=1':'')}
 function hiba(lejart){$('cim').textContent=lejart?'Ez az oldal már lezárult':'Ez a link nem érvényes';$('alcim').textContent='';if(lejart){$('errCim').textContent='A megőrzési idő lejárt';$('errTxt').textContent='Az ingatlan anyagait a szerződési feltételek szerinti megőrzési idő után töröltük. Ha új sétára van szüksége, írjon nekünk vagy hívjon.'}show('sErr')}
 
-function tarolas(d){var T=d.tarolas||{};if(!T.nyitva||d.teszt)return;
-  var pre=(new URLSearchParams(location.search).get('tarolas')||'');
-  if(T.valasztas){$('tarCim').textContent='A választását rögzítettük';$('tarLead').textContent=T.valasztas==='eladva'?'A sétát lezártuk.':'A díjbekérőt a Számlázz.hu e-mailben küldte'+(T.dijbekero?' ('+T.dijbekero+')':'')+'. A befizetés után a tárolás folytatódik.';$('tarGo').classList.add('hide');show('sTar');return}
-  $('tarLead').textContent=d.szunetel?'A tárolási időszak lejárt, ezért a séta most szünetel. Válassza ki, hogyan folytassuk: a befizetés után visszakapcsoljuk.':'A tárolási időszak '+dts(d.lejarat,'an')+' lejár. Válassza ki, hogyan folytassuk. Folytatás esetén díjbekérőt küldünk a következő három hónapra.';
-  var O=[['eladva','Eladtam, lezárom','A sétát lezárjuk, tárolási díjat a továbbiakban nem kell fizetnie.'],['seta','Csak a sétát tartom meg','Havi 3 797 Ft, háromhavonta előre fizetve.']];
-  if(T.web)O.push(['web','A sétát és a weboldalt is megtartom','Havi 5 702 Ft, háromhavonta előre fizetve.']);
-  $('tarOpts').innerHTML=O.map(function(o){return'<label class="opt"><input type="radio" name="tar" value="'+o[0]+'"'+(pre===o[0]?' checked':'')+'><span><b>'+o[1]+'</b><small>'+o[2]+'</small></span></label>'}).join('');
-  var upd=function(){var v=(document.querySelector('input[name=tar]:checked')||{}).value;$('tarGo').disabled=!v;[].forEach.call(document.querySelectorAll('.opt'),function(l){l.classList.toggle('on',l.querySelector('input').checked)})};
-  $('tarOpts').addEventListener('change',upd);upd();show('sTar');
-  if(pre)setTimeout(function(){$('sTar').scrollIntoView({behavior:'smooth',block:'start'})},300);
-  $('tarGo').onclick=function(){var v=(document.querySelector('input[name=tar]:checked')||{}).value;if(!v)return;$('tarGo').disabled=true;$('tarNote').textContent='Küldés…';
-    fetch(API+'ip-tarolas',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({k:k,valasztas:v})}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){$('tarNote').textContent=j.uzenet||'Köszönjük, rögzítettük.';$('tarOpts').classList.add('hide');$('tarGo').classList.add('hide')}else{$('tarNote').textContent=(j&&j.hiba)||'Nem sikerült elküldeni, kérjük, próbálja újra.';$('tarGo').disabled=false}}).catch(function(){$('tarNote').textContent='Nem sikerült elküldeni, kérjük, próbálja újra.';$('tarGo').disabled=false})}}
+var DD=null,PRE=(new URLSearchParams(location.search).get('tarolas')||'');
+function tarolas(d){DD=d;var T=d.tarolas||{};if(d.teszt||d.lezart)return;
+  if(T.nyitva||PRE==='eladva')show('zarBox');
+  $('zarGo').onclick=function(){show('zarConf');$('zarGo').classList.add('hide')};
+  $('zarMegse').onclick=function(){$('zarConf').classList.add('hide');$('zarGo').classList.remove('hide')};
+  $('zarIgen').onclick=function(){var b=this;b.disabled=true;$('zarNote').textContent='Küldés…';
+    fetch(API+'ip-tarolas',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({k:k,valasztas:'eladva'})}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){$('zarConf').classList.add('hide');$('zarNote').textContent=j.uzenet||'A sétát lezártuk.';extra()}else{b.disabled=false;$('zarNote').textContent=(j&&j.hiba)||'Nem sikerült elküldeni, kérjük, próbálja újra.'}}).catch(function(){b.disabled=false;$('zarNote').textContent='Nem sikerült elküldeni, kérjük, próbálja újra.'})};
+  if(PRE==='eladva'){show('zarConf');$('zarGo').classList.add('hide');setTimeout(function(){$('zarBox').scrollIntoView({behavior:'smooth',block:'center'})},600)}}
 if(k.length<16){hiba(false);return}
 function per(a,b){var x=String(a).split('-'),y=String(b).split('-');if(x.length<3||y.length<3)return a+' – '+b;var R=['jan.','febr.','márc.','ápr.','máj.','jún.','júl.','aug.','szept.','okt.','nov.','dec.'];if(a===b)return x[0]+'. '+R[+x[1]-1]+' '+(+x[2])+'.';return x[0]+'. '+R[+x[1]-1]+' '+(+x[2])+'–'+(x[1]===y[1]?'':R[+y[1]-1]+' ')+(+y[2])+'.'}
 function ftx(n,kiado){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(kiado?' Ft/hó':' Ft')}
 
-var LEIR={web:'Egyoldalas weboldal a sétával, a fotókkal és egy rövid videóval, havi statisztikával. Az érdeklődők üzenete egyenesen Önhöz érkezik.',nyelv:'A weboldal teljes tartalma a választott nyelven is.',ertek:'Piaci összehasonlító módszerrel, javasolt hirdetési irányárral és várható eladási idővel.',hird:'30 napos Facebook- és Instagram-kampány az ingatlan weboldalára. A hirdetési keretet Ön határozza meg, a nettó összeget teljes egészében hirdetésre költjük.',ujrainditas:'A 3D séta és a linkjei három hónapra újra élnek, a régi címeken.'};
+var LEIR={hossz:'A 3D séta és a linkjei további három hónapig élnek, változatlanul.',web:'Egyoldalas weboldal a sétával, a fotókkal és egy rövid videóval, havi statisztikával. Az érdeklődők üzenete egyenesen Önhöz érkezik.',nyelv:'A weboldal teljes tartalma a választott nyelven is.',ertek:'Piaci összehasonlító módszerrel, javasolt hirdetési irányárral és várható eladási idővel.',hird:'30 napos Facebook- és Instagram-kampány az ingatlan weboldalára. A hirdetési keretet Ön határozza meg, a nettó összeget teljes egészében hirdetésre költjük.',ujrainditas:'A 3D séta és a linkjei három hónapra újra élnek, a régi címeken.'};
 var BDG={aktiv:['ok','Aktív'],megvan:['ok','Elkészült'],nincs:['ki','Nincs megrendelve'],fizetesre_var:['var','Befizetésre vár'],lejart:['le','Lejárt'],lezart:['ki','Lezárva'],szunetel:['var','Szünetel']};
 var AFA=.27,MT=null;
 function fts(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Ft'}
 var SL=[],SEL={};
 var ARJ=null;try{fetch('/arak.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){ARJ=j;if(SL.length)szolg(SL)}).catch(function(){})}catch(e){}
 function rendelheto(L){var g=function(id){return L.filter(function(x){return x.id===id})[0]};var s=g('seta'),web=g('web');
+  var TT=(DD&&DD.tarolas)||{};
+  if(s&&TT.valasztas&&TT.valasztas!=='eladva'&&TT.dijbekero&&(s.gomb==='hosszabbit'||s.allapot==='lejart')){s.gomb='';s.allapot='fizetesre_var';s.megj='A tárolás díjbekérője kiküldve, a befizetés után magától folytatódik.'}
+  // a lejárat előtti 30 napban: hosszabbítás a kosárban
+  if(s&&s.allapot==='aktiv'&&s.gomb==='hosszabbit'&&ARJ&&ARJ.tarolas){s.gomb='rendel';s.tetel='ujrainditas';s.hossz=true;s.ar=3*ARJ.tarolas.seta;s.arWeb=web&&web.allapot!=='nincs'&&web.allapot!=='fizetesre_var'?3*ARJ.tarolas.web:0;s.megj=String(s.megj||'')+' Három hónappal meghosszabbítható.'}
   // lejárt tárolás: újraindítás a kosárban (az árat az ártáblából számoljuk)
   if(s&&s.allapot==='lejart'&&s.gomb==='hosszabbit'&&ARJ&&ARJ.tarolas){s.gomb='rendel';s.tetel='ujrainditas';s.ar=3*ARJ.tarolas.seta;s.arWeb=web&&web.allapot!=='nincs'&&web.allapot!=='fizetesre_var'?3*ARJ.tarolas.web:0;s.megj='A tárolás lejárt, a séta szünetel. Három hónapra újraindítható.'}
-  var ujra=s&&s.tetel==='ujrainditas'&&s.gomb==='rendel',sAkt=s&&s.allapot==='aktiv';
+  var ujra=s&&s.tetel==='ujrainditas'&&s.gomb==='rendel'&&!s.hossz,sAkt=s&&s.allapot==='aktiv';
   // az újraindítással együtt a többi szolgáltatás is rendelhető
   if(ujra)L.forEach(function(x){if(x.id!=='seta'&&!x.gomb&&x.ar&&(x.allapot==='nincs'||x.allapot==='lejart')&&x.megj!=='Csak eladó ingatlanhoz kérhető.'){x.gomb='rendel';x.tetel=x.id==='hird'?'hird':/^nyelv-/.test(x.id)?'nyelv':x.id;x.kellSeta=true;x.megj='A séta újraindításával együtt rendelhető.'}});
   var webR=web&&web.gomb==='rendel',webF=web&&web.allapot==='fizetesre_var';
   L.forEach(function(x){if((webR||webF)&&(sAkt||ujra)&&(x.gomb==='rendel'||!x.gomb)&&(x.id==='hird'||/^nyelv-/.test(x.id))&&(x.allapot==='nincs'||x.allapot==='lejart')){if(!x.gomb){x.gomb='rendel';x.tetel=x.id==='hird'?'hird':'nyelv'}if(webR&&web.allapot==='nincs'){x.kellWeb=true;x.megj=ujra?'A séta újraindításával és a weboldallal együtt rendelhető.':'A weboldallal együtt rendelhető.'}else if(x.megj==='A weboldal mellé rendelhető.')delete x.megj}});return L}
-function szolg(L){SL=rendelheto(L);SEL={};var h=L.map(function(x,i){var b=BDG[x.allapot]||['ki',''];var ar=x.gomb==='rendel'&&x.ar?'<small>'+(x.tetel==='ujrainditas'?'Újraindítás 3 hónapra: ':'')+fts(x.ar)+' + áfa'+(x.tetel==='hird'?' + hirdetési keret':'')+'</small>':'';
+function szolg(L){SL=rendelheto(L);SEL={};var h=L.map(function(x,i){var b=BDG[x.allapot]||['ki',''];var ar=x.gomb==='rendel'&&x.ar?'<small>'+(x.tetel==='ujrainditas'?(x.hossz?'Hosszabbítás 3 hónappal: ':'Újraindítás 3 hónapra: '):'')+fts(x.ar)+' + áfa'+(x.tetel==='hird'?' + hirdetési keret':'')+'</small>':'';
   var btn=x.gomb==='rendel'?'<input type="checkbox" class="pip" data-pip="'+i+'" aria-label="'+esc(x.nev)+' kiválasztása">':x.gomb==='hosszabbit'?'<button class="btn ghost" data-hossz="1">Meghosszabbítás</button>':'';
   return '<div class="szr" id="szr'+i+'"><span class="t"><b>'+esc(x.nev)+'<span class="bdg '+b[0]+'">'+b[1]+'</span></b>'+(x.megj?'<small>'+esc(String(x.megj).replace(/(\d{4}-\d{2}-\d{2})-ig/,function(m,d){return dts(d,'ig')}))+'</small>':'')+ar+'</span>'+btn+'</div>'}).join('');
   $('szLista').innerHTML=h;show('sSzolg');kosar();
+  if((PRE==='seta'||PRE==='web')&&!szolg.pre){szolg.pre=1;L.forEach(function(x,j){if(x.tetel==='ujrainditas'&&x.gomb==='rendel')valt(j,true)});setTimeout(function(){$('sSzolg').scrollIntoView({behavior:'smooth',block:'start'})},400)}
   $('szLista').onclick=function(ev){var p=ev.target.closest('input.pip');if(p){valt(+p.getAttribute('data-pip'),p.checked);return}
     var r=ev.target.closest('.szr');if(r&&!ev.target.closest('button')){var q=r.querySelector('input.pip');if(q){q.checked=!q.checked;valt(+q.getAttribute('data-pip'),q.checked);return}}
-    var t=ev.target.closest('button');if(!t)return;if(t.getAttribute('data-hossz')){var s=$('sTar');if(!s.classList.contains('hide'))s.scrollIntoView({behavior:'smooth'});else $('szNote').textContent='A hosszabbítást a lejárat előtti 30 napban, itt az oldalon választhatja ki.';return}
+    var t=ev.target.closest('button');if(!t)return;if(t.getAttribute('data-hossz')){$('szNote').textContent='Egy pillanat, betöltjük az árakat, utána bejelölheti.';return}
     var x=L[+t.getAttribute('data-sz')];if(x)nyit([x])}}
 function valt(i,on){var x=SL[i];if(!x)return;if(on)SEL[i]=1;else delete SEL[i];
   var wi=-1;SL.forEach(function(y,j){if(y.id==='web'&&y.gomb==='rendel')wi=j});
@@ -249,17 +247,17 @@ function valt(i,on){var x=SL[i];if(!x)return;if(on)SEL[i]=1;else delete SEL[i];
   if(!on&&x.tetel==='ujrainditas')SL.forEach(function(y,j){if(y.kellSeta||y.kellWeb&&wi>=0&&SL[wi].kellSeta)delete SEL[j]});
   SL.forEach(function(y,j){var q=document.querySelector('[data-pip="'+j+'"]');if(q)q.checked=!!SEL[j];var r=$('szr'+j);if(r)r.classList.toggle('sel',!!SEL[j])});kosar()}
 function valasztott(){return Object.keys(SEL).map(function(j){return SL[+j]}).filter(Boolean)}
-function kosar(){var V=valasztott();if(!V.length){$('kos').classList.add('hide');return}var n=0;V.forEach(function(x){n+=x.ar||0});
+function kosar(){var V=valasztott();if(!V.length){$('kos').classList.add('hide');return}var n=0;V.forEach(function(x){n+=(x.ar||0)+(x.tetel==='ujrainditas'&&x.arWeb&&PRE!=='seta'?x.arWeb:0)});
   $('kosOssz').innerHTML=fts(n)+' + áfa<small>'+V.length+' tétel'+(V.some(function(x){return x.tetel==='hird'})?', a hirdetési keret nélkül':'')+'</small>';show('kos')}
 $('kosGo').onclick=function(){var V=valasztott();if(V.length)nyit(V)};
 function arTxt(){var V=MT;if(!V)return;var n=0;V.forEach(function(x){n+=x.ar||0;if(x.tetel==='hird')n+=Math.round(+String($('mKeret').value).replace(/\s/g,'')||0);if(x.tetel==='ujrainditas'&&$('mWeb')&&$('mWeb').checked)n+=x.arWeb});
   $('mAr').innerHTML='Összesen '+fts(n)+' + áfa<small>bruttó '+fts(n*(1+AFA))+(V.some(function(x){return x.tetel==='hird'})?', a hirdetési kerettel együtt':'')+'. Egy díjbekérőt küldünk róla.</small>'}
 function nyit(V){MT=V;var egy=V.length===1?V[0]:null;
-  $('mCim').textContent=egy?(egy.tetel==='ujrainditas'?'A 3D séta újraindítása, 3 hónap':egy.nev):'Rendelése';
-  $('mLeir').textContent=egy?(LEIR[egy.tetel]||''):'';
-  var o=egy?'':'<div style="margin-top:6px">'+V.map(function(x){return '<div class="kt"><span>'+(x.tetel==='ujrainditas'?'A 3D séta újraindítása, 3 hónap':esc(x.nev))+'</span><b>'+fts(x.ar||0)+'</b></div>'}).join('')+'</div>';
+  $('mCim').textContent=egy?(egy.tetel==='ujrainditas'?(egy.hossz?'A 3D séta tárolása, további 3 hónap':'A 3D séta újraindítása, 3 hónap'):egy.nev):'Rendelése';
+  $('mLeir').textContent=egy?(LEIR[egy.hossz?'hossz':egy.tetel]||''):'';
+  var o=egy?'':'<div style="margin-top:6px">'+V.map(function(x){return '<div class="kt"><span>'+(x.tetel==='ujrainditas'?(x.hossz?'A 3D séta tárolása, további 3 hónap':'A 3D séta újraindítása, 3 hónap'):esc(x.nev))+'</span><b>'+fts(x.ar||0)+'</b></div>'}).join('')+'</div>';
   V.forEach(function(x){if(x.tetel==='hird')o+='<label style="display:block;margin-top:12px;font-size:13.5px">Hirdetési keret (nettó, legalább '+fts(x.keretMin)+')<input class="num" id="mKeret" inputmode="numeric" value="'+x.keretMin+'"></label>';
-    if(x.tetel==='ujrainditas'&&x.arWeb)o+='<label class="chk"><input type="checkbox" id="mWeb" checked><span>A weboldalt is visszakapcsolom (+'+fts(x.arWeb)+' + áfa a 3 hónapra)</span></label>'});
+    if(x.tetel==='ujrainditas'&&x.arWeb)o+='<label class="chk"><input type="checkbox" id="mWeb"'+(PRE==='seta'?'':' checked')+'><span>A weboldalt is '+(x.hossz?'megtartom':'visszakapcsolom')+' (+'+fts(x.arWeb)+' + áfa a 3 hónapra)</span></label>'});
   $('mOpc').innerHTML=o;$('mAszf').checked=false;$('mKorai').checked=false;$('mNote').textContent='';$('mGo').disabled=false;
   if($('mKeret'))$('mKeret').oninput=arTxt;if($('mWeb'))$('mWeb').onchange=arTxt;arTxt();show('mod')}
 $('mMegse').onclick=function(){$('mod').classList.add('hide')};
