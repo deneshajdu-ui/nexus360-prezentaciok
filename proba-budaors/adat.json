@@ -1,5 +1,5 @@
 {
-  "elonezet": true,
+  "elonezet": false,
   "tipus": "elado",
   "ingatlan": "lakás",
   "telepules": "Budaörs",
@@ -7,5 +7,6 @@
   "ar": 59900000,
   "terulet": 48,
   "matterport": "afUFaEUgvxZ",
-  "slug": "proba-budaors"
+  "slug": "proba-budaors",
+  "noindex": false
 }
