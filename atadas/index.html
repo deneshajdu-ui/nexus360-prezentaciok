@@ -218,7 +218,7 @@ var AFA=.27,MT=null;
 function fts(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Ft'}
 function szolg(L){var h=L.map(function(x,i){var b=BDG[x.allapot]||['ki',''];var ar=x.gomb==='rendel'&&x.ar?'<small>'+fts(x.ar)+' + áfa'+(x.tetel==='hird'?' + hirdetési keret':'')+'</small>':'';
   var btn=x.gomb==='rendel'?'<button class="btn" data-sz="'+i+'">'+(x.tetel==='ujrainditas'?'Újraindítás':'Megrendelem')+'</button>':x.gomb==='hosszabbit'?'<button class="btn ghost" data-hossz="1">Meghosszabbítás</button>':'';
-  return '<div class="szr"><span class="t"><b>'+esc(x.nev)+'<span class="bdg '+b[0]+'">'+b[1]+'</span></b>'+(x.megj?'<small>'+esc(x.megj)+'</small>':'')+ar+'</span>'+btn+'</div>'}).join('');
+  return '<div class="szr"><span class="t"><b>'+esc(x.nev)+'<span class="bdg '+b[0]+'">'+b[1]+'</span></b>'+(x.megj?'<small>'+esc(String(x.megj).replace(/(\d{4}-\d{2}-\d{2})-ig/,function(m,d){return dts(d,'ig')}))+'</small>':'')+ar+'</span>'+btn+'</div>'}).join('');
   $('szLista').innerHTML=h;show('sSzolg');
   $('szLista').onclick=function(ev){var t=ev.target.closest('button');if(!t)return;if(t.getAttribute('data-hossz')){var s=$('sTar');if(!s.classList.contains('hide'))s.scrollIntoView({behavior:'smooth'});else $('szNote').textContent='A hosszabbítást a lejárat előtti 30 napban, itt az oldalon választhatja ki.';return}
     var x=L[+t.getAttribute('data-sz')];if(x)nyit(x)}}
