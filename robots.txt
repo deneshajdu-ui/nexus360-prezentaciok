@@ -1,2 +1,7 @@
+# A LinkedIn előnézeti robotja csak a Kiemelt kártyák átvezető lapjait láthatja
+User-agent: LinkedInBot
+Allow: /linkedin/
+Disallow: /
+
 User-agent: *
 Disallow: /
